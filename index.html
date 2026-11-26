@@ -299,14 +299,14 @@
                     <!-- [可修改] 時鐘卡片標題顏色 (text-cyan-400) 與文字大小 (text-[11px]) -->
                     <div class="flex items-center space-x-1.5 text-cyan-400 mb-1">
                         <i class="fa-regular fa-clock text-xs sm:text-sm"></i>
-                        <span class="text-[11px] font-bold tracking-wider uppercase font-cyber">GMT+8 台灣標準時間</span>
+                        <span class="text-[14px] font-bold tracking-wider uppercase font-cyber">GMT+8 台灣標準時間</span>
                     </div>
                     <!-- [可修改] 即時電子鐘數字大小 (text-2xl sm:text-3xl) 與顏色 (text-white) -->
                     <time id="gmt8Clock" class="text-2xl sm:text-3xl font-cyber font-black text-white tracking-widest my-0.5 drop-shadow-[0_0_8px_rgba(0,240,255,0.5)]">
                         00:00:00
                     </time>
                     <!-- [可修改] 日期與星期文字大小 (text-xs) 與顏色 (text-slate-400) -->
-                    <div id="gmt8Date" class="text-xs text-slate-400 font-medium">
+                    <div id="gmt8Date" class="text-2x text-slate-400 font-medium">
                         YYYY-MM-DD (週X)
                     </div>
                 </article>
@@ -316,23 +316,23 @@
                     <!-- [可修改] 倒數標題顏色 (text-pink-400) 與文字大小 (text-[11px]) -->
                     <div class="flex items-center space-x-1.5 text-pink-400 mb-1">
                         <i class="fa-solid fa-hourglass-half text-xs sm:text-sm"></i>
-                        <span id="countdownTitle" class="text-[11px] font-bold tracking-wider uppercase font-cyber">2027 新年倒數</span>
+                        <span id="countdownTitle" class="text-[14px] font-bold tracking-wider uppercase font-cyber">2027 新年倒數</span>
                     </div>
                     <div class="flex items-center space-x-1.5 font-cyber my-0.5" aria-label="倒數計時">
                         <!-- [可修改] 倒數數字大小 (text-base sm:text-lg) 與顏色 (text-white)；單位文字大小 (text-[10px]) 與顏色 (text-slate-400) -->
                         <div class="flex flex-col items-center">
                             <span id="cdDays" class="text-base sm:text-lg font-bold text-white bg-slate-900/90 px-2 py-0.5 rounded-lg border border-cyan-500/30">00</span>
-                            <span class="text-[10px] text-slate-400 mt-0.5">天</span>
+                            <span class="text-[12px] text-slate-400 mt-0.5">天</span>
                         </div>
                         <span class="text-pink-400 font-bold pb-3.5">:</span>
                         <div class="flex flex-col items-center">
                             <span id="cdHours" class="text-base sm:text-lg font-bold text-white bg-slate-900/90 px-2 py-0.5 rounded-lg border border-cyan-500/30">00</span>
-                            <span class="text-[10px] text-slate-400 mt-0.5">時</span>
+                            <span class="text-[12px] text-slate-400 mt-0.5">時</span>
                         </div>
                         <span class="text-pink-400 font-bold pb-3.5">:</span>
                         <div class="flex flex-col items-center">
                             <span id="cdMinutes" class="text-base sm:text-lg font-bold text-white bg-slate-900/90 px-2 py-0.5 rounded-lg border border-cyan-500/30">00</span>
-                            <span class="text-[10px] text-slate-400 mt-0.5">分</span>
+                            <span class="text-[12px] text-slate-400 mt-0.5">分</span>
                         </div>
                         <span class="text-pink-400 font-bold pb-3.5">:</span>
                         <div class="flex flex-col items-center">
@@ -589,11 +589,11 @@
                             <!-- [可修改] 主管姓名與電話號碼 (tel: 後面為撥號號碼) -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs sm:text-sm">
                                 <a href="tel:0903133940" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 transition-colors">
-                                    <i class="fa-solid fa-phone text-cyan-400 text-xs"></i>
+                                    <i class="fa-solid fa-phone text-cyan-400 text-2xl"></i>
                                     <span>佳宏課長：<strong class="font-cyber text-white">0903133940</strong></span>
                                 </a>
                                 <a href="tel:0903368917" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 transition-colors">
-                                    <i class="fa-solid fa-phone text-cyan-400 text-xs"></i>
+                                    <i class="fa-solid fa-phone text-cyan-400 text-2xl"></i>
                                     <span>小豪組長：<strong class="font-cyber text-white">0903368917</strong></span>
                                 </a>
                             </div>
@@ -602,7 +602,7 @@
                         <!-- 響應式請假紀錄明細表 -->
                         <div class="w-full overflow-x-auto no-scrollbar rounded-2xl border border-slate-700/80 shadow-xl">
                             <!-- [可修改] 表格整體字體大小 (text-sm sm:text-base) -->
-                            <table class="w-full border-collapse text-center text-sm sm:text-base">
+                            <table class="w-full border-collapse text-center text-2x sm:text-base">
                                 <thead>
                                     <tr class="bg-slate-900 text-cyan-300 border-b border-slate-700">
                                         <!-- [可修改] 表格頂部標題字體大小 (text-base sm:text-lg) 與文字顏色 (text-emerald-400) -->
@@ -611,7 +611,7 @@
                                         </th>
                                     </tr>
                                     <!-- [可修改] 表格欄位標題字體大小 (text-xs sm:text-sm) 與顏色 (text-slate-300) -->
-                                    <tr class="bg-slate-800/80 text-slate-300 border-b border-slate-700 text-xs sm:text-sm">
+                                    <tr class="bg-slate-800/80 text-slate-300 border-b border-slate-700 text-sm sm:text-sm">
                                         <th scope="col" class="w-1/3 py-2.5 px-2 font-bold">日期 / 說明</th>
                                         <th scope="col" class="w-1/3 py-2.5 px-2 font-bold">扣抵天數</th>
                                         <th scope="col" class="w-1/3 py-2.5 px-2 font-bold">剩餘額度</th>
@@ -891,7 +891,6 @@
             '2026-12-25': { title: '行憲紀念日', desc: '行憲紀念日', type: '特定節日' },
 
             // 2027 國定假日
-            '2027-01-01': { title: '開國紀念日', desc: '元旦放假一天', type: '國定假日' },
             '2027-02-04': { title: '小年夜', desc: '農曆春節連假首日', type: '連續假期' },
             '2027-02-05': { title: '除夕', desc: '農曆除夕圍爐團圓', type: '國定假日' },
             '2027-02-06': { title: '春節初一', desc: '農曆正月初一', type: '國定假日' },
@@ -899,21 +898,14 @@
             '2027-02-08': { title: '春節初三', desc: '農曆正月初三', type: '國定假日' },
             '2027-02-09': { title: '春節初四', desc: '農曆春節連假', type: '連續假期' },
             '2027-02-10': { title: '春節初五', desc: '農曆春節連假末日', type: '連續假期' },
-            '2027-02-28': { title: '和平紀念日', desc: '228 和平紀念日', type: '國定假日' },
             '2027-03-01': { title: '228 補假', desc: '和平紀念日補假', type: '連續假期' },
-            '2027-04-04': { title: '兒童節', desc: '兒童節放假', type: '國定假日' },
-            '2027-04-05': { title: '清明節', desc: '民族掃墓節', type: '國定假日' },
             '2027-04-06': { title: '兒童節補假', desc: '兒童節與清明節連假', type: '連續假期' },
             '2027-04-30': { title: '勞動節補假', desc: '勞動節補假一日', type: '補假一日' },
-            '2027-05-01': { title: '勞動節', desc: '勞工節放假', type: '特定節日' },
             '2027-06-09': { title: '端午節', desc: '農曆五月初五端午節', type: '國定假日' },
             '2027-09-15': { title: '中秋節', desc: '農曆八月十五中秋節', type: '國定假日' },
-            '2027-09-28': { title: '教師節', desc: '至聖先師孔子誕辰紀念日', type: '國定假日' },
-            '2027-10-10': { title: '國慶日', desc: '中華民國國慶日', type: '國定假日' },
             '2027-10-11': { title: '國慶連假', desc: '國慶日補假', type: '連續假期' },
             '2027-10-25': { title: '光復節', desc: '臺灣光復節', type: '國定假日' },
             '2027-12-24': { title: '行憲紀念補假', desc: '行憲紀念日補假', type: '補假一日' },
-            '2027-12-25': { title: '行憲紀念日', desc: '行憲紀念日', type: '國定假日' }
         };
 
         // 查詢指定日期是否為國定假日 (含每年固定陽曆節日自動推算)
@@ -921,13 +913,14 @@
             if (TAIWAN_HOLIDAYS_MAP[dateStr]) return TAIWAN_HOLIDAYS_MAP[dateStr];
             const md = dateStr.slice(5);
             const fixedHolidays = {
-                '01-01': { title: '元旦 / 開國紀念日', desc: '元旦放假一天', type: '國定假日' },
+                '01-01': { title: '開國紀念日', desc: '元旦放假一天', type: '國定假日' },
                 '02-28': { title: '和平紀念日', desc: '228 和平紀念日', type: '國定假日' },
                 '04-04': { title: '兒童節', desc: '兒童節放假', type: '國定假日' },
                 '04-05': { title: '清明節', desc: '民族掃墓節', type: '國定假日' },
-                '05-01': { title: '勞動節', desc: '勞工節', type: '特定節日' },
+                '05-01': { title: '勞動節', desc: '勞工節', type: '國定節日' },
+                '09-28': { title: '教師節', desc: '至聖先師孔子誕辰紀念日', type: '國定節日' },
                 '10-10': { title: '國慶日', desc: '中華民國國慶日', type: '國定假日' },
-                '12-25': { title: '行憲紀念日', desc: '行憲紀念日', type: '特定節日' }
+                '12-25': { title: '行憲紀念日', desc: '行憲紀念日', type: '國定節日' }
             };
             return fixedHolidays[md] || null;
         }
@@ -1067,7 +1060,7 @@
 
                 // [可修改] 日期數字大小 (text-xs sm:text-lg) 與今日數字顏色 (text-cyan-400)
                 const dayHeader = isToday
-                    ? `<div class="flex justify-between items-center w-full"><span class="text-xs sm:text-lg font-cyber font-black text-cyan-400">${d}</span><span class="text-[9px] sm:text-xs bg-cyan-400 text-slate-950 font-bold px-1.5 py-0.2 rounded">今</span></div>`
+                    ? `<div class="flex justify-between items-center w-full"><span class="text-xs sm:text-lg font-cyber font-black text-cyan-400">${d}</span><span class="text-[12px] sm:text-xs bg-cyan-400 text-slate-950 font-bold px-1.5 py-0.2 rounded">今</span></div>`
                     : `<span class="text-xs sm:text-lg font-cyber font-bold text-left">${d}</span>`;
 
                 html += `<div class="${cellClasses}" ${clickAttr}>${dayHeader}${badgesHtml}</div>`;
@@ -1131,7 +1124,7 @@
 
                 // [可修改] 假日標籤字體大小 (text-[10px] sm:text-xs)
                 const badgeHtml = holidayInfo
-                    ? `<div class="mt-1 w-full text-[10px] sm:text-xs py-0.5 px-1 rounded-md event-pink event-badge-text shadow-sm">${holidayInfo.title}</div>`
+                    ? `<div class="mt-1 w-full text-[14px] sm:text-xs py-0.5 px-1 rounded-md event-pink event-badge-text shadow-sm">${holidayInfo.title}</div>`
                     : '';
 
                 const dayHeader = isToday
