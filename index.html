@@ -83,13 +83,20 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* 隱藏滾動條但保留滾動功能 */
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+        /* ==================== 全局隱藏滾動捲軸外觀 (但保留完整滾動功能) ==================== */
+        /* 適用於 Chrome, Safari, Edge, Firefox, IE 及所有可滾動區塊 */
+        html, body, *, .no-scrollbar {
+            -ms-overflow-style: none !important;  /* IE 和 Edge */
+            scrollbar-width: none !important;     /* Firefox */
         }
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar,
+        *::-webkit-scrollbar,
         .no-scrollbar::-webkit-scrollbar {
-            display: none;
+            display: none !important;             /* Chrome, Safari 和 Opera */
+            width: 0 !important;
+            height: 0 !important;
+            background: transparent !important;
         }
 
         /* ==================== 全螢幕載入遮罩動畫 ==================== */
@@ -97,7 +104,7 @@
             position: fixed;
             inset: 0;
             z-index: 9999;
-            /* [可修改] 載入畫面背景顏色 */
+            /* [可修改] 全螢幕載入遮罩的背景底色與光暈網格 */
             background-color: #04060d;
             background-image: 
                 radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.12) 0%, transparent 65%),
@@ -593,7 +600,7 @@
                         </div>
 
                         <!-- 響應式請假紀錄明細表 -->
-                        <div class="w-full overflow-x-auto rounded-2xl border border-slate-700/80 shadow-xl">
+                        <div class="w-full overflow-x-auto no-scrollbar rounded-2xl border border-slate-700/80 shadow-xl">
                             <!-- [可修改] 表格整體字體大小 (text-sm sm:text-base) -->
                             <table class="w-full border-collapse text-center text-sm sm:text-base">
                                 <thead>
@@ -1248,21 +1255,49 @@
             let stageIdx = 0;
             let currentP = 0;
 
+            if (bar) bar.style.width = '0%';
+            if (percent) percent.textContent = '0%';
+            if (status && stages[0]) status.textContent = stages[0].text;
+
+            const finishLoader = () => {
+                if (bar) bar.style.width = '100%';
+                if (percent) percent.textContent = '100%';
+                if (status) status.textContent = 'SYSTEM_READY';
+                setTimeout(() => {
+                    if (typeof onComplete === 'function') onComplete();
+                }, 200);
+            };
+
             const timer = setInterval(() => {
-                const target = stages[stageIdx].p;
-                if (currentP < target) {
-                    currentP = Math.min(target, currentP + 8);
+                if (stageIdx >= stages.length) {
+                    clearInterval(timer);
+                    finishLoader();
+                    return;
+                }
+
+                const currentStage = stages[stageIdx];
+                if (status && status.textContent !== currentStage.text) {
+                    status.textContent = currentStage.text;
+                }
+
+                if (currentP < currentStage.p) {
+                    currentP = Math.min(currentStage.p, currentP + 5);
                     if (bar) bar.style.width = `${currentP}%`;
                     if (percent) percent.textContent = `${currentP}%`;
                 } else {
-                    if (status) status.textContent = stages[stageIdx].text;
                     stageIdx++;
                     if (stageIdx >= stages.length) {
                         clearInterval(timer);
-                        setTimeout(onComplete, 200);
+                        finishLoader();
                     }
                 }
-            }, 30);
+            }, 35);
+
+            // 安全逾時保護：最多 2500ms 必定完成進度條與隱藏遮罩
+            setTimeout(() => {
+                clearInterval(timer);
+                finishLoader();
+            }, 2500);
         }
 
         // 點擊彈窗外部灰色背景關閉彈窗
