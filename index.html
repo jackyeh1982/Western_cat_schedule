@@ -675,17 +675,24 @@
 
         <!-- ==================== 背景音樂播放器區塊 (位於「西洋貓班表與特休管理平台」上方) ==================== -->
         <section aria-label="背景音樂播放器" class="w-full mt-6 ui-panel md:rounded-2xl p-3.5 sm:p-4 border-cyan-500/30">
-            <audio id="bgMusicAudio" autoplay preload="auto" loop crossorigin="anonymous">
-                <source src="https://jackyeh1982.github.io/Western_cat_schedule/music/TOKYO-HOT-Metal-Rock-Remix-01.opus" type="audio/ogg; codecs=opus">
-                <source src="https://jackyeh1982.github.io/Western_cat_schedule/music/TOKYO-HOT-Metal-Rock-Remix-01.opus">
-            </audio>
+            <audio id="bgMusicAudio" autoplay preload="auto" crossorigin="anonymous"></audio>
 
             <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-                <!-- 左側：播放控制按鈕與曲目資訊 -->
-                <div class="flex items-center gap-3 w-full sm:w-auto">
+                <!-- 左側：上一首 / 播放暫停 / 下一首控制按鈕與曲目資訊 -->
+                <div class="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
+                    <button id="musicPrevBtn" type="button" onclick="prevMusicTrack()" aria-label="上一首音樂"
+                            class="w-9 h-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/60 text-slate-300 hover:text-cyan-300 flex items-center justify-center shrink-0 transition-all cursor-pointer">
+                        <i class="fa-solid fa-backward-step text-xs"></i>
+                    </button>
+
                     <button id="musicPlayBtn" type="button" onclick="toggleMusicPlay()" aria-label="播放或暫停音樂"
                             class="w-11 h-11 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-300 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(0,240,255,0.25)] transition-all cursor-pointer">
                         <i id="musicPlayIcon" class="fa-solid fa-play text-base ml-0.5"></i>
+                    </button>
+
+                    <button id="musicNextBtn" type="button" onclick="nextMusicTrack()" aria-label="下一首音樂"
+                            class="w-9 h-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/60 text-slate-300 hover:text-cyan-300 flex items-center justify-center shrink-0 transition-all cursor-pointer">
+                        <i class="fa-solid fa-forward-step text-xs"></i>
                     </button>
 
                     <!-- 音浪動畫指示器 -->
@@ -698,7 +705,7 @@
 
                     <div class="min-w-0 flex-1 text-left">
                         <div class="flex items-center gap-1.5">
-                            <span class="text-[10px] font-cyber uppercase tracking-wider px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-500/40 shrink-0">BGM</span>
+                            <span id="musicTrackIndexBadge" class="text-[10px] font-cyber uppercase tracking-wider px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-500/40 shrink-0">1 / 3</span>
                             <p id="musicTrackTitle" class="text-xs sm:text-sm font-bold text-white truncate">
                                 TOKYO HOT - Metal Rock Remix 01
                             </p>
@@ -939,10 +946,7 @@
         // =========================================================================
         const TAIWAN_HOLIDAYS_MAP = {
             // 2026 國定假日
-            // 1月
             '2026-01-01': { title: '開國紀念日', desc: '元旦放假一天', type: '國定假日' },
-
-            // 2月
             '2026-02-14': { title: '春節連假', desc: '農曆春節連假首日', type: '連續假期' },
             '2026-02-15': { title: '春節連假', desc: '農曆春節連假', type: '連續假期' },
             '2026-02-16': { title: '除夕', desc: '農曆除夕圍爐團圓', type: '國定假日' },
@@ -953,36 +957,22 @@
             '2026-02-21': { title: '春節連假', desc: '農曆春節連假', type: '連續假期' },
             '2026-02-22': { title: '春節連假', desc: '農曆春節連假末日', type: '連續假期' },
             '2026-02-28': { title: '和平紀念日', desc: '228 和平紀念日', type: '國定假日' },
-
-            // 3月
             '2026-03-01': { title: '228 連假', desc: '和平紀念日連假', type: '連續假期' },
             '2026-03-02': { title: '228 補假', desc: '和平紀念日補假一天', type: '連續假期' },
-
-            // 4月
             '2026-04-03': { title: '兒童節補假', desc: '兒童節與清明節連假', type: '連續假期' },
             '2026-04-04': { title: '兒童節', desc: '兒童節放假', type: '國定假日' },
             '2026-04-05': { title: '清明節', desc: '民族掃墓節', type: '國定假日' },
             '2026-04-06': { title: '清明節補假', desc: '清明連假補假', type: '連續假期' },
-
-            // 5月
             '2026-05-01': { title: '勞動節', desc: '勞工節放假', type: '特定節日' },
-
-            // 6月
             '2026-06-19': { title: '端午節', desc: '農曆五月初五端午節', type: '國定假日' },
             '2026-06-20': { title: '端午連假', desc: '端午節連續假期', type: '連續假期' },
             '2026-06-21': { title: '端午連假', desc: '端午節連續假期', type: '連續假期' },
-
-            // 9月
             '2026-09-25': { title: '中秋節', desc: '農曆八月十五中秋節', type: '國定假日' },
             '2026-09-26': { title: '中秋連假', desc: '中秋節連續假期', type: '連續假期' },
             '2026-09-27': { title: '中秋連假', desc: '中秋節連續假期', type: '連續假期' },
-
-            // 10月
             '2026-10-10': { title: '國慶日', desc: '中華民國國慶日', type: '國定假日' },
             '2026-10-11': { title: '國慶連假', desc: '國慶日連續假期', type: '連續假期' },
             '2026-10-12': { title: '國慶日補假', desc: '國慶日補假一天', type: '連續假期' },
-
-            // 12月
             '2026-12-25': { title: '行憲紀念日', desc: '行憲紀念日', type: '特定節日' },
 
             // 2027 國定假日
@@ -1000,7 +990,7 @@
             '2027-09-15': { title: '中秋節', desc: '農曆八月十五中秋節', type: '國定假日' },
             '2027-10-11': { title: '國慶連假', desc: '國慶日補假', type: '連續假期' },
             '2027-10-25': { title: '光復節', desc: '臺灣光復節', type: '國定假日' },
-            '2027-12-24': { title: '行憲紀念補假', desc: '行憲紀念日補假', type: '補假一日' },
+            '2027-12-24': { title: '行憲紀念補假', desc: '行憲紀念日補假', type: '補假一日' }
         };
 
         // 查詢指定日期是否為國定假日 (含每年固定陽曆節日自動推算)
@@ -1101,7 +1091,6 @@
             const isCurrentYM = (today.getFullYear() === activeYear && today.getMonth() + 1 === activeMonth);
             const realTodayDate = today.getDate();
 
-            // 依日期整理行程資料
             const eventMap = {};
             CONFIG_EVENTS.forEach(ev => {
                 if (!eventMap[ev.date]) eventMap[ev.date] = [];
@@ -1112,12 +1101,10 @@
             const totalDaysInMonth = new Date(activeYear, activeMonth, 0).getDate();
 
             let html = '';
-            // 補齊月初空白格 (min-h-[88px] sm:min-h-[125px] 為格子最小高度)
             for (let i = 0; i < firstDayOfWeek; i++) {
                 html += `<div class="p-1 opacity-15 text-slate-600 min-h-[88px] sm:min-h-[125px]" aria-hidden="true"></div>`;
             }
 
-            // 逐日產生日期格子
             for (let d = 1; d <= totalDaysInMonth; d++) {
                 const dayOfWeek = new Date(activeYear, activeMonth - 1, d).getDay();
                 const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
@@ -1126,7 +1113,6 @@
                 const eventsList = eventMap[dateStr] || [];
                 const hasEvents = eventsList.length > 0;
 
-                // [可修改] 日期格子最小高度 (min-h-[88px] sm:min-h-[125px]) 與今日外框顏色 (ring-cyan-400)
                 let cellClasses = "p-1 sm:p-2 rounded-xl flex flex-col justify-start items-stretch min-h-[88px] sm:min-h-[125px] transition-all relative overflow-hidden ";
                 if (isToday) {
                     cellClasses += "bg-slate-900 text-white ring-2 ring-cyan-400 z-10 shadow-[0_0_15px_rgba(0,240,255,0.45)] ";
@@ -1140,7 +1126,6 @@
 
                 const clickAttr = hasEvents ? `onclick="openModal('${dateStr}')" role="button" tabindex="0" aria-label="${dateStr} 檢視 ${eventsList.length} 項行程"` : '';
 
-                // [可修改] 格子內行程標籤字體大小 (text-[10px] sm:text-xs)
                 let badgesHtml = '';
                 if (hasEvents) {
                     badgesHtml = `<div class="mt-1 space-y-1 w-full">`;
@@ -1153,7 +1138,6 @@
                     badgesHtml += `</div>`;
                 }
 
-                // [可修改] 日期數字大小 (text-xs sm:text-lg) 與今日數字顏色 (text-cyan-400)
                 const dayHeader = isToday
                     ? `<div class="flex justify-between items-center w-full"><span class="text-xs sm:text-lg font-cyber font-black text-cyan-400">${d}</span><span class="text-[12px] sm:text-xs bg-cyan-400 text-slate-950 font-bold px-1.5 py-0.2 rounded">今</span></div>`
                     : `<span class="text-xs sm:text-lg font-cyber font-bold text-left">${d}</span>`;
@@ -1217,7 +1201,6 @@
 
                 const clickAttr = holidayInfo ? `onclick="openHolidayModal('${dateStr}')" role="button" tabindex="0" aria-label="${dateStr} ${holidayInfo.title}"` : '';
 
-                // [可修改] 假日標籤字體大小 (text-[10px] sm:text-xs)
                 const badgeHtml = holidayInfo
                     ? `<div class="mt-1 w-full text-[14px] sm:text-xs py-0.5 px-1 rounded-md event-pink event-badge-text shadow-sm">${holidayInfo.title}</div>`
                     : '';
@@ -1235,7 +1218,6 @@
         function renderLeaveTable() {
             const tbody = document.getElementById('leaveRecordsBody');
             if (!tbody) return;
-            // [可修改] 表格內各欄位文字顏色 (text-slate-200 / text-emerald-400 / text-cyan-400)
             tbody.innerHTML = CONFIG_LEAVE_RECORDS.map(row => `
                 <tr class="hover:bg-slate-800/40 transition-colors">
                     <td class="py-3 px-2 text-slate-200">${row.date}</td>
@@ -1251,10 +1233,8 @@
             if (!events.length) return;
 
             document.getElementById('modalDate').textContent = dateStr;
-            // [可修改] 彈窗內分類標籤顯示名稱對照表
             const colorMap = { red: '例假', green: '休假', yellow: '節日', white: '支援', purple: '活動', pink: '國定假日' };
 
-            // [可修改] 彈窗內分類標籤大小 (text-xs sm:text-sm)、標題大小 (text-lg sm:text-xl)、說明文字大小 (text-sm sm:text-base) 與顏色 (text-white / text-slate-300)
             document.getElementById('modalEventList').innerHTML = events.map(ev => `
                 <div class="p-4 sm:p-5 rounded-2xl ui-card border border-slate-600/80 bg-slate-900/95 text-left space-y-2 shadow-xl">
                     <span class="inline-block text-xs sm:text-sm px-3 py-0.5 rounded-lg font-bold event-${ev.color}">${colorMap[ev.color] || '行程'}</span>
@@ -1272,7 +1252,6 @@
             if (!info) return;
 
             document.getElementById('modalDate').textContent = dateStr;
-            // [可修改] 假日彈窗內的標題大小 (text-lg sm:text-xl)、說明大小 (text-sm sm:text-base) 與顏色
             document.getElementById('modalEventList').innerHTML = `
                 <div class="p-4 sm:p-5 rounded-2xl ui-card border border-pink-500/70 bg-pink-950/60 text-left space-y-2 shadow-xl">
                     <span class="inline-block text-xs sm:text-sm px-3 py-0.5 rounded-lg font-bold event-pink">${info.type || '國定假日'}</span>
@@ -1321,7 +1300,6 @@
             el.addEventListener('touchend', e => {
                 const diffX = e.changedTouches[0].screenX - startX;
                 const diffY = e.changedTouches[0].screenY - startY;
-                // 確保為水平滑動且滑動距離大於 50px 才觸發切換
                 if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
                     if (diffX > 0) onPrev();
                     else onNext();
@@ -1330,7 +1308,27 @@
         }
 
         // =========================================================================
-        // 背景音樂播放器控制邏輯
+        // [可修改區 5] 背景音樂多首輪播清單 (可自由新增、修改或刪除曲目網址與名稱)
+        // =========================================================================
+        const CONFIG_MUSIC_PLAYLIST = [
+            {
+                title: "TOKYO HOT - Metal Rock Remix 01",
+                url: "https://jackyeh1982.github.io/Western_cat_schedule/music/TOKYO-HOT-Metal-Rock-Remix-01.opus"
+            },
+            {
+                title: "TOKYO HOT - Metal Rock Remix 02",
+                url: "https://jackyeh1982.github.io/Western_cat_schedule/music/TOKYO-HOT-Metal-Rock-Remix-02.opus"
+            },
+            {
+                title: "TOKYO HOT - Metal Rock Remix 03",
+                url: "https://jackyeh1982.github.io/Western_cat_schedule/music/TOKYO-HOT-Metal-Rock-Remix-03.opus"
+            }
+        ];
+
+        let currentTrackIndex = 0;
+
+        // =========================================================================
+        // 背景音樂播放器控制邏輯 (支援多首自動輪播)
         // =========================================================================
         function formatAudioTime(seconds) {
             if (!isFinite(seconds) || isNaN(seconds) || seconds < 0) return '00:00';
@@ -1347,7 +1345,7 @@
             if (isPlaying) {
                 playIcon.className = 'fa-solid fa-pause text-base';
                 eqBars.classList.add('eq-playing');
-                statusLabel.textContent = 'NOW PLAYING · 循環播放中';
+                statusLabel.textContent = 'NOW PLAYING · 多首清單輪播中';
                 statusLabel.classList.remove('text-slate-400');
                 statusLabel.classList.add('text-cyan-400');
             } else {
@@ -1357,6 +1355,48 @@
                 statusLabel.classList.remove('text-cyan-400');
                 statusLabel.classList.add('text-slate-400');
             }
+        }
+
+        function loadMusicTrack(index, autoPlay = true) {
+            const audio = document.getElementById('bgMusicAudio');
+            const titleEl = document.getElementById('musicTrackTitle');
+            const badgeEl = document.getElementById('musicTrackIndexBadge');
+            const progressBar = document.getElementById('musicProgressBar');
+            const currentTimeEl = document.getElementById('musicCurrentTime');
+            const durationEl = document.getElementById('musicDuration');
+
+            if (!audio || !CONFIG_MUSIC_PLAYLIST.length) return;
+
+            // 循環計算索引 (支援超過最後一首或小於第一首自動頭尾相接)
+            currentTrackIndex = ((index % CONFIG_MUSIC_PLAYLIST.length) + CONFIG_MUSIC_PLAYLIST.length) % CONFIG_MUSIC_PLAYLIST.length;
+            const track = CONFIG_MUSIC_PLAYLIST[currentTrackIndex];
+
+            audio.src = track.url;
+            audio.load();
+
+            if (titleEl) titleEl.textContent = track.title;
+            if (badgeEl) badgeEl.textContent = `${currentTrackIndex + 1} / ${CONFIG_MUSIC_PLAYLIST.length}`;
+            if (progressBar) progressBar.value = 0;
+            if (currentTimeEl) currentTimeEl.textContent = '00:00';
+            if (durationEl) durationEl.textContent = '00:00';
+
+            if (autoPlay) {
+                audio.play().then(() => {
+                    updateMusicUIState(true);
+                }).catch(() => {
+                    updateMusicUIState(false);
+                    const statusLabel = document.getElementById('musicStatusLabel');
+                    if (statusLabel) statusLabel.textContent = 'AUTOPLAY READY · 點擊畫面任意處自動播放';
+                });
+            }
+        }
+
+        function prevMusicTrack() {
+            loadMusicTrack(currentTrackIndex - 1, true);
+        }
+
+        function nextMusicTrack() {
+            loadMusicTrack(currentTrackIndex + 1, true);
         }
 
         function toggleMusicPlay() {
@@ -1396,7 +1436,10 @@
 
             audio.volume = 0.75;
 
-            // 嘗試自動播放，若瀏覽器阻擋有聲自動播放，則在使用者首次點擊、觸控或按鍵時自動啟動
+            // 載入第一首曲目並嘗試自動播放
+            loadMusicTrack(0, true);
+
+            // 若瀏覽器阻擋有聲自動播放，則在使用者首次點擊、觸控或按鍵時自動啟動
             const unlockAutoPlay = () => {
                 if (audio.paused) {
                     audio.play().then(() => {
@@ -1414,13 +1457,21 @@
                 document.removeEventListener('keydown', unlockAutoPlay);
             };
 
-            audio.play().then(() => {
-                updateMusicUIState(true);
-            }).catch(() => {
-                document.getElementById('musicStatusLabel').textContent = 'AUTOPLAY READY · 點擊畫面任意處自動播放';
-                document.addEventListener('click', unlockAutoPlay, { passive: true });
-                document.addEventListener('touchstart', unlockAutoPlay, { passive: true });
-                document.addEventListener('keydown', unlockAutoPlay, { passive: true });
+            document.addEventListener('click', unlockAutoPlay, { passive: true });
+            document.addEventListener('touchstart', unlockAutoPlay, { passive: true });
+            document.addEventListener('keydown', unlockAutoPlay, { passive: true });
+
+            // 單曲播放結束時自動切換至下一首輪播
+            audio.addEventListener('ended', () => {
+                nextMusicTrack();
+            });
+
+            // 若某首曲目載入失敗，自動跳至下一首避免中斷輪播
+            audio.addEventListener('error', () => {
+                if (CONFIG_MUSIC_PLAYLIST.length > 1) {
+                    console.warn('曲目載入失敗，自動跳轉下一首...');
+                    setTimeout(() => nextMusicTrack(), 800);
+                }
             });
 
             audio.addEventListener('loadedmetadata', () => {
