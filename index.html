@@ -233,6 +233,50 @@
             text-align: center;
             line-height: 1.25; /* [可修改] 標籤內文字的行高 */
         }
+
+        /* ==================== 音樂播放器音浪動畫與進度條樣式 ==================== */
+        @keyframes eqWave {
+            0%, 100% { height: 25%; }
+            50% { height: 100%; }
+        }
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #00f0ff, #ff007f);
+            height: 25%;
+            transition: height 0.2s ease;
+        }
+        .eq-playing .eq-bar-1 { animation: eqWave 0.7s ease-in-out infinite 0.0s; }
+        .eq-playing .eq-bar-2 { animation: eqWave 0.5s ease-in-out infinite 0.2s; }
+        .eq-playing .eq-bar-3 { animation: eqWave 0.8s ease-in-out infinite 0.1s; }
+        .eq-playing .eq-bar-4 { animation: eqWave 0.6s ease-in-out infinite 0.3s; }
+
+        /* 自訂音訊範圍滑桿 */
+        input[type="range"].cyber-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(15, 23, 42, 0.9);
+            height: 6px;
+            border-radius: 9999px;
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            outline: none;
+        }
+        input[type="range"].cyber-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #00f0ff;
+            box-shadow: 0 0 10px #00f0ff;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].cyber-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
+            background: #ff007f;
+            box-shadow: 0 0 12px #ff007f;
+        }
     </style>
 </head>
 <body class="flex flex-col justify-between selection:bg-cyan-400 selection:text-slate-950">
@@ -629,9 +673,60 @@
 
         </main>
 
+        <!-- ==================== 背景音樂播放器區塊 (位於「西洋貓班表與特休管理平台」上方) ==================== -->
+        <section aria-label="背景音樂播放器" class="w-full mt-6 ui-panel md:rounded-2xl p-3.5 sm:p-4 border-cyan-500/30">
+            <audio id="bgMusicAudio" autoplay preload="auto" loop crossorigin="anonymous">
+                <source src="https://jackyeh1982.github.io/Western_cat_schedule/music/TOKYO-HOT-Metal-Rock-Remix-01.opus" type="audio/ogg; codecs=opus">
+                <source src="https://jackyeh1982.github.io/Western_cat_schedule/music/TOKYO-HOT-Metal-Rock-Remix-01.opus">
+            </audio>
+
+            <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+                <!-- 左側：播放控制按鈕與曲目資訊 -->
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button id="musicPlayBtn" type="button" onclick="toggleMusicPlay()" aria-label="播放或暫停音樂"
+                            class="w-11 h-11 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-300 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(0,240,255,0.25)] transition-all cursor-pointer">
+                        <i id="musicPlayIcon" class="fa-solid fa-play text-base ml-0.5"></i>
+                    </button>
+
+                    <!-- 音浪動畫指示器 -->
+                    <div id="musicEqBars" class="flex items-end gap-1 h-5 shrink-0 px-1" aria-hidden="true">
+                        <span class="eq-bar eq-bar-1"></span>
+                        <span class="eq-bar eq-bar-2"></span>
+                        <span class="eq-bar eq-bar-3"></span>
+                        <span class="eq-bar eq-bar-4"></span>
+                    </div>
+
+                    <div class="min-w-0 flex-1 text-left">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-cyber uppercase tracking-wider px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-500/40 shrink-0">BGM</span>
+                            <p id="musicTrackTitle" class="text-xs sm:text-sm font-bold text-white truncate">
+                                TOKYO HOT - Metal Rock Remix 01
+                            </p>
+                        </div>
+                        <p id="musicStatusLabel" class="text-[11px] text-slate-400 font-cyber truncate">
+                            點擊左側按鈕播放背景音樂
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 右側：進度條與音量控制 -->
+                <div class="flex items-center gap-2.5 w-full sm:w-auto sm:min-w-[270px]">
+                    <span id="musicCurrentTime" class="text-[11px] font-cyber text-cyan-400 w-9 text-right shrink-0">00:00</span>
+                    <input id="musicProgressBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="音樂播放進度"
+                           class="cyber-slider flex-1 cursor-pointer">
+                    <span id="musicDuration" class="text-[11px] font-cyber text-slate-400 w-9 shrink-0">00:00</span>
+
+                    <button id="musicMuteBtn" type="button" onclick="toggleMusicMute()" aria-label="靜音切換"
+                            class="w-8 h-8 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-cyan-400 flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+                        <i id="musicVolumeIcon" class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
         <!-- ==================== 頁尾版權宣告 ==================== -->
         <!-- [可修改] 頁尾字體大小 (text-xs / text-[11px]) 與文字顏色 (text-slate-300 / text-slate-500) -->
-        <footer class="w-full mt-6 py-5 px-4 text-xs text-slate-400 ui-panel md:rounded-2xl">
+        <footer class="w-full mt-3 py-5 px-4 text-xs text-slate-400 ui-panel md:rounded-2xl">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-2 max-w-4xl mx-auto">
                 <div class="flex items-center space-x-2 text-slate-300 font-medium">
                     <i class="fa-solid fa-cat text-cyan-400"></i>
@@ -1234,6 +1329,121 @@
             }, { passive: true });
         }
 
+        // =========================================================================
+        // 背景音樂播放器控制邏輯
+        // =========================================================================
+        function formatAudioTime(seconds) {
+            if (!isFinite(seconds) || isNaN(seconds) || seconds < 0) return '00:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateMusicUIState(isPlaying) {
+            const playIcon = document.getElementById('musicPlayIcon');
+            const eqBars = document.getElementById('musicEqBars');
+            const statusLabel = document.getElementById('musicStatusLabel');
+
+            if (isPlaying) {
+                playIcon.className = 'fa-solid fa-pause text-base';
+                eqBars.classList.add('eq-playing');
+                statusLabel.textContent = 'NOW PLAYING · 循環播放中';
+                statusLabel.classList.remove('text-slate-400');
+                statusLabel.classList.add('text-cyan-400');
+            } else {
+                playIcon.className = 'fa-solid fa-play text-base ml-0.5';
+                eqBars.classList.remove('eq-playing');
+                statusLabel.textContent = 'PAUSED · 點擊左側按鈕播放音樂';
+                statusLabel.classList.remove('text-cyan-400');
+                statusLabel.classList.add('text-slate-400');
+            }
+        }
+
+        function toggleMusicPlay() {
+            const audio = document.getElementById('bgMusicAudio');
+            if (!audio) return;
+
+            if (audio.paused) {
+                audio.play().then(() => {
+                    updateMusicUIState(true);
+                }).catch(err => {
+                    console.warn('音樂播放受限或載入異常:', err);
+                    document.getElementById('musicStatusLabel').textContent = '請再次點擊按鈕以啟動音訊播放';
+                });
+            } else {
+                audio.pause();
+                updateMusicUIState(false);
+            }
+        }
+
+        function toggleMusicMute() {
+            const audio = document.getElementById('bgMusicAudio');
+            const volIcon = document.getElementById('musicVolumeIcon');
+            if (!audio) return;
+
+            audio.muted = !audio.muted;
+            volIcon.className = audio.muted
+                ? 'fa-solid fa-volume-xmark text-xs text-pink-400'
+                : 'fa-solid fa-volume-high text-xs';
+        }
+
+        function initMusicPlayer() {
+            const audio = document.getElementById('bgMusicAudio');
+            const progressBar = document.getElementById('musicProgressBar');
+            const currentTimeEl = document.getElementById('musicCurrentTime');
+            const durationEl = document.getElementById('musicDuration');
+            if (!audio || !progressBar) return;
+
+            audio.volume = 0.75;
+
+            // 嘗試自動播放，若瀏覽器阻擋有聲自動播放，則在使用者首次點擊、觸控或按鍵時自動啟動
+            const unlockAutoPlay = () => {
+                if (audio.paused) {
+                    audio.play().then(() => {
+                        updateMusicUIState(true);
+                        removeUnlockListeners();
+                    }).catch(() => {});
+                } else {
+                    removeUnlockListeners();
+                }
+            };
+
+            const removeUnlockListeners = () => {
+                document.removeEventListener('click', unlockAutoPlay);
+                document.removeEventListener('touchstart', unlockAutoPlay);
+                document.removeEventListener('keydown', unlockAutoPlay);
+            };
+
+            audio.play().then(() => {
+                updateMusicUIState(true);
+            }).catch(() => {
+                document.getElementById('musicStatusLabel').textContent = 'AUTOPLAY READY · 點擊畫面任意處自動播放';
+                document.addEventListener('click', unlockAutoPlay, { passive: true });
+                document.addEventListener('touchstart', unlockAutoPlay, { passive: true });
+                document.addEventListener('keydown', unlockAutoPlay, { passive: true });
+            });
+
+            audio.addEventListener('loadedmetadata', () => {
+                durationEl.textContent = formatAudioTime(audio.duration);
+            });
+
+            audio.addEventListener('timeupdate', () => {
+                currentTimeEl.textContent = formatAudioTime(audio.currentTime);
+                if (audio.duration > 0) {
+                    progressBar.value = (audio.currentTime / audio.duration) * 100;
+                }
+            });
+
+            audio.addEventListener('play', () => updateMusicUIState(true));
+            audio.addEventListener('pause', () => updateMusicUIState(false));
+
+            progressBar.addEventListener('input', () => {
+                if (audio.duration > 0) {
+                    audio.currentTime = (progressBar.value / 100) * audio.duration;
+                }
+            });
+        }
+
         // 開場載入進度條動畫控制
         function startCyberNeonLoader(onComplete) {
             const bar = document.getElementById('cyberLoaderBar');
@@ -1317,6 +1527,7 @@
             renderCalendar();
             renderHolidayCalendar();
             renderLeaveTable();
+            initMusicPlayer();
 
             // 啟用手機端左右滑動切換月份
             attachSwipeGesture('scheduleSwipeArea', () => changeMonth(-1), () => changeMonth(1));
