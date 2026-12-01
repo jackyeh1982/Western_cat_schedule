@@ -395,17 +395,17 @@
                 <div role="tablist" class="flex overflow-x-auto no-scrollbar gap-2 w-full justify-between sm:justify-center">
                     <!-- [可修改] 分頁按鈕文字大小 (text-xs sm:text-sm)、圖示顏色 (text-cyan-400 / text-pink-400 / text-purple-400) 與分頁名稱 -->
                     <button role="tab" aria-selected="true" aria-controls="tabContent1" id="tabBtn1" onclick="switchTab(1)" 
-                            class="tab-btn active flex-1 min-w-[105px] py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-xs sm:text-sm font-bold border border-transparent whitespace-nowrap transition-all cursor-pointer">
+                            class="tab-btn active flex-1 min-w-[105px] py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-sm sm:text-sm font-bold border border-transparent whitespace-nowrap transition-all cursor-pointer">
                         <i class="fa-solid fa-calendar-days text-cyan-400"></i>
                         <span>貓貓班表</span>
                     </button>
                     <button role="tab" aria-selected="false" aria-controls="tabContent2" id="tabBtn2" onclick="switchTab(2)" 
-                            class="tab-btn flex-1 min-w-[105px] py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-xs sm:text-sm font-bold border border-transparent whitespace-nowrap text-slate-400 hover:text-pink-300 transition-all cursor-pointer">
+                            class="tab-btn flex-1 min-w-[105px] py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-sm sm:text-sm font-bold border border-transparent whitespace-nowrap text-slate-400 hover:text-pink-300 transition-all cursor-pointer">
                         <i class="fa-solid fa-flag text-pink-400"></i>
                         <span>國定假日</span>
                     </button>
                     <button role="tab" aria-selected="false" aria-controls="tabContent3" id="tabBtn3" onclick="switchTab(3)" 
-                            class="tab-btn flex-1 min-w-[105px] py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-xs sm:text-sm font-bold border border-transparent whitespace-nowrap text-slate-400 hover:text-purple-300 transition-all cursor-pointer">
+                            class="tab-btn flex-1 min-w-[105px] py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-sm sm:text-sm font-bold border border-transparent whitespace-nowrap text-slate-400 hover:text-purple-300 transition-all cursor-pointer">
                         <i class="fa-solid fa-cat text-purple-400"></i>
                         <span>貓貓特休</span>
                     </button>
@@ -429,8 +429,8 @@
                                 <span><span id="currentYearDisplay" class="text-cyan-400 font-cyber">2026</span> 年 <span id="currentMonthDisplay" class="text-white font-cyber">1</span> 月班表</span>
                             </h2>
                             <!-- [可修改] 右側門市/單位標籤文字 (板橋文化)、大小 (text-xs) 與顏色 (text-cyan-300) -->
-                            <span class="text-xs bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 px-3 py-1 rounded-full font-semibold">
-                                板橋文化
+                            <span class="text-sm bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 px-3 py-1 rounded-full font-semibold">
+                                板橋中正 12/06～01/02
                             </span>
                         </div>
 
@@ -843,6 +843,8 @@
             // 12月
             { date: '2026-12-03', title: '支援板橋中正', desc: '板橋中正店支援勤務。', color: 'white' },
             { date: '2026-12-05', title: '支援板橋中正', desc: '板橋中正店支援勤務。', color: 'white' },
+            { date: '2026-12-06', title: '支援板橋文化', desc: '板橋文化店支援勤務。', color: 'white' },
+            { date: '2026-12-20', title: '支援板橋文化', desc: '板橋文化店支援勤務。', color: 'white' },
 
             // 休假 (green)
             // 5月
@@ -920,16 +922,32 @@
 
             // 12月
             { date: '2026-12-04', title: '休假', desc: '胖胖豬休假。', color: 'green' },
+            { date: '2026-12-11', title: '休假', desc: '胖胖豬休假。', color: 'green' },
+            { date: '2026-12-17', title: '休假', desc: '胖胖豬休假。', color: 'green' },
+            { date: '2026-12-26', title: '休假', desc: '胖胖豬休假。', color: 'green' },
+            { date: '2027-01-02', title: '休假', desc: '胖胖豬休假。', color: 'green' },
 
             // 例假 (red)
+            // 11月
             { date: '2026-11-02', title: '例假', desc: '胖胖豬例假。', color: 'red' },
             { date: '2026-11-10', title: '例假', desc: '胖胖豬例假。', color: 'red' },
             { date: '2026-11-18', title: '例假', desc: '胖胖豬例假。', color: 'red' },
             { date: '2026-11-23', title: '例假', desc: '胖胖豬例假。', color: 'red' },
             { date: '2026-11-29', title: '例假', desc: '胖胖豬例假。', color: 'red' },
 
+            // 12月
+            { date: '2026-12-08', title: '例假', desc: '胖胖豬例假。', color: 'red' },
+            { date: '2026-12-14', title: '例假', desc: '胖胖豬例假。', color: 'red' },
+            { date: '2026-12-22', title: '例假', desc: '胖胖豬例假。', color: 'red' },
+            { date: '2026-12-27', title: '例假', desc: '胖胖豬例假。', color: 'red' },
+
             // 節日 (yellow)
+            // 11月
             { date: '2026-11-28', title: '節日', desc: '胖胖豬節日。', color: 'yellow' },
+
+            // 12月
+            { date: '2026-12-15', title: '節日', desc: '胖胖豬節日。', color: 'yellow' },
+            { date: '2026-12-25', title: '節日', desc: '胖胖豬節日。', color: 'yellow' },
 
             // 生日與活動 (purple)
             { date: '2026-09-10', title: '胖胖生日', desc: '西洋貓生日。', color: 'purple' },
