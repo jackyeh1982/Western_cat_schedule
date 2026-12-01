@@ -1605,6 +1605,94 @@
                 if (loader) loader.classList.add('fade-out');
             });
         });
+
+        // =========================================================================
+        // [新增功能] 網頁關閉、重整或離開時自動清除所有緩存與儲存空間編碼
+        // =========================================================================
+        function clearAllWebCachesOnClose() {
+            try {
+                // 1. 清除 LocalStorage 與 SessionStorage 本地暫存
+                if (window.localStorage) {
+                    window.localStorage.clear();
+                }
+                if (window.sessionStorage) {
+                    window.sessionStorage.clear();
+                }
+            } catch (e) {
+                console.warn('清除 Web Storage 失敗:', e);
+            }
+
+            try {
+                // 2. 清除當前網域所有 Cookies
+                if (document.cookie) {
+                    document.cookie.split(';').forEach(cookie => {
+                        const eqPos = cookie.indexOf('=');
+                        const name = eqPos > -1 ? cookie.slice(0, eqPos).trim() : cookie.trim();
+                        if (name) {
+                            document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
+                        }
+                    });
+                }
+            } catch (e) {
+                console.warn('清除 Cookies 失敗:', e);
+            }
+
+            try {
+                // 3. 清除瀏覽器 Cache Storage (PWA / Service Worker 離線快取)
+                if ('caches' in window) {
+                    caches.keys().then(cacheNames => {
+                        cacheNames.forEach(cacheName => {
+                            caches.delete(cacheName);
+                        });
+                    }).catch(() => {});
+                }
+            } catch (e) {
+                console.warn('清除 Cache Storage 失敗:', e);
+            }
+
+            try {
+                // 4. 解除註冊所有 Service Worker
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.getRegistrations().then(registrations => {
+                        registrations.forEach(registration => {
+                            registration.unregister();
+                        });
+                    }).catch(() => {});
+                }
+            } catch (e) {
+                console.warn('解除 Service Worker 失敗:', e);
+            }
+
+            try {
+                // 5. 清除 IndexedDB 資料庫緩存
+                if ('indexedDB' in window && typeof indexedDB.databases === 'function') {
+                    indexedDB.databases().then(dbs => {
+                        dbs.forEach(db => {
+                            if (db.name) indexedDB.deleteDatabase(db.name);
+                        });
+                    }).catch(() => {});
+                }
+            } catch (e) {
+                console.warn('清除 IndexedDB 失敗:', e);
+            }
+
+            try {
+                // 6. 釋放音訊媒體緩衝區佔用
+                const audio = document.getElementById('bgMusicAudio');
+                if (audio) {
+                    audio.pause();
+                    audio.removeAttribute('src');
+                    audio.load();
+                }
+            } catch (e) {
+                console.warn('釋放音訊緩存失敗:', e);
+            }
+        }
+
+        // 監聽跨瀏覽器頁面關閉 / 卸載事件 (桌機與行動裝置 Safari / Chrome 皆支援)
+        window.addEventListener('beforeunload', clearAllWebCachesOnClose);
+        window.addEventListener('pagehide', clearAllWebCachesOnClose);
+        window.addEventListener('unload', clearAllWebCachesOnClose);
     </script>
 </body>
 </html>
