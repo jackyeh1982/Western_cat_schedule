@@ -61,7 +61,7 @@
     <!-- FontAwesome 6 圖示庫 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts 雲端字型載入 -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 
     <style>
         /* ==================== 基礎重置與背景網格 ==================== */
@@ -579,13 +579,18 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2 mb-0.5">
+                        <span id="announcementBadge" class="text-[11px] font-cyber uppercase tracking-wider text-amber-400 font-bold">SYSTEM NOTICE</span>
                         <span id="announcementHeaderDate" class="text-[11px] font-cyber px-2 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-slate-700">2026-12-07</span>
-                        <span id="announcementBadge" class="text-[11px] font-cyber uppercase tracking-wider text-amber-400 font-bold">最新消息與班表公告</span>
                     </div>
                     <h3 id="announcementTitle" class="text-lg sm:text-xl font-bold text-white tracking-wide">系統公告標題</h3>
                 </div>
             </div>
 
+            <!-- 操作提示 -->
+            <p class="text-[11px] text-slate-400 mb-2.5 flex items-center gap-1.5">
+                <i class="fa-solid fa-hand-pointer text-amber-400"></i>
+                <span>點擊下方公告項目可展開檢視詳細內容</span>
+            </p>
 
             <!-- 公告內容區 (支援點擊展開/收合詳細內容，由 JS 自動渲染) -->
             <div id="announcementContent" class="space-y-2.5 max-h-[52vh] overflow-y-auto no-scrollbar text-sm sm:text-base text-slate-200 leading-relaxed mb-5">
@@ -612,7 +617,8 @@
         const CONFIG_ANNOUNCEMENT = {
             enabled: true,                           // true: 開啟自動彈窗 | false: 關閉自動彈窗 (仍可點右上角按鈕檢視)
             version: "2026-12-07-v2",                // 公告版本編號 (更新公告時請修改此字串，例如 v3)
-
+            badge: "SYSTEM NOTICE",                  // 頂部英文小標籤
+            updateDate: "2026/12/07 更新",           // 頂部更新日期標籤
             title: "最新消息與班表公告",              // 公告主標題
             items: [
                 {
@@ -1079,7 +1085,7 @@
 
             let html = '';
             for (let i = 0; i < firstDayOfWeek; i++) {
-                html += `<div class="p-1 opacity-15 text-slate-600 min-h-[88px] sm:min-h-[125px]" aria-hidden="true"></div>`;
+                html += `<div class="p-1 opacity-15 text-slate-600 min-h-[96px] sm:min-h-[135px]" aria-hidden="true"></div>`;
             }
 
             for (let d = 1; d <= totalDaysInMonth; d++) {
@@ -1090,7 +1096,7 @@
                 const eventsList = eventMap[dateStr] || [];
                 const hasEvents = eventsList.length > 0;
 
-                let cellClasses = "p-1 sm:p-2 rounded-xl flex flex-col justify-start items-stretch min-h-[88px] sm:min-h-[125px] transition-all relative overflow-hidden ";
+                let cellClasses = "p-1 sm:p-2 rounded-xl flex flex-col justify-start items-stretch min-h-[96px] sm:min-h-[135px] transition-all relative overflow-hidden ";
                 if (isToday) {
                     cellClasses += "bg-slate-900 text-white ring-2 ring-cyan-400 z-10 shadow-[0_0_15px_rgba(0,240,255,0.45)] ";
                 } else if (hasEvents) {
@@ -1111,7 +1117,7 @@
                     badgesHtml = `<div class="mt-1 space-y-1 w-full">`;
                     eventsList.forEach(ev => {
                         badgesHtml += `
-                            <div class="w-full text-[11px] sm:text-xs py-0.5 px-1 rounded-md border event-${ev.color} event-badge-text shadow-sm">
+                            <div class="w-full text-sm sm:text-base font-light py-1 sm:py-1.5 px-1 rounded-md border event-${ev.color} event-badge-text shadow-sm">
                                 ${ev.title}
                             </div>`;
                     });
@@ -1119,8 +1125,8 @@
                 }
 
                 const dayHeader = isToday
-                    ? `<div class="flex justify-between items-center w-full"><span class="text-xs sm:text-lg font-cyber font-black text-cyan-400">${d}</span><span class="text-[10px] sm:text-xs bg-cyan-400 text-slate-950 font-bold px-1.5 py-0.5 rounded">今</span></div>`
-                    : `<span class="text-xs sm:text-lg font-cyber font-bold text-left">${d}</span>`;
+                    ? `<div class="flex justify-between items-center w-full"><span class="text-sm sm:text-xl font-cyber font-semibold text-cyan-400">${d}</span><span class="text-[10px] sm:text-xs bg-cyan-400 text-slate-950 font-normal px-1.5 py-0.5 rounded">今</span></div>`
+                    : `<span class="text-sm sm:text-xl font-cyber font-normal text-left">${d}</span>`;
 
                 html += `<div class="${cellClasses}" ${clickAttr}>${dayHeader}${badgesHtml}</div>`;
             }
@@ -1158,7 +1164,7 @@
 
             let html = '';
             for (let i = 0; i < firstDayOfWeek; i++) {
-                html += `<div class="p-1 opacity-15 text-slate-600 min-h-[88px] sm:min-h-[125px]" aria-hidden="true"></div>`;
+                html += `<div class="p-1 opacity-15 text-slate-600 min-h-[96px] sm:min-h-[135px]" aria-hidden="true"></div>`;
             }
 
             for (let d = 1; d <= totalDaysInMonth; d++) {
@@ -1168,7 +1174,7 @@
                 const isToday = (isCurrentYM && d === realTodayDate);
                 const holidayInfo = getHolidayInfo(dateStr);
 
-                let cellClasses = "p-1 sm:p-2 rounded-xl flex flex-col justify-start items-stretch min-h-[88px] sm:min-h-[125px] transition-all relative overflow-hidden ";
+                let cellClasses = "p-1 sm:p-2 rounded-xl flex flex-col justify-start items-stretch min-h-[96px] sm:min-h-[135px] transition-all relative overflow-hidden ";
                 if (isToday) {
                     cellClasses += "bg-slate-900 text-white ring-2 ring-pink-400 z-10 shadow-[0_0_15px_rgba(255,0,127,0.45)] ";
                 } else if (holidayInfo) {
@@ -1184,12 +1190,12 @@
                     : '';
 
                 const badgeHtml = holidayInfo
-                    ? `<div class="mt-1 w-full text-[11px] sm:text-xs py-0.5 px-1 rounded-md event-pink event-badge-text shadow-sm">${holidayInfo.title}</div>`
+                    ? `<div class="mt-1 w-full text-sm sm:text-base font-light py-1 sm:py-1.5 px-1 rounded-md event-pink event-badge-text shadow-sm">${holidayInfo.title}</div>`
                     : '';
 
                 const dayHeader = isToday
-                    ? `<div class="flex justify-between items-center w-full"><span class="text-xs sm:text-lg font-cyber font-black text-pink-400">${d}</span><span class="text-[10px] sm:text-xs bg-pink-400 text-slate-950 font-bold px-1.5 py-0.5 rounded">今</span></div>`
-                    : `<span class="text-xs sm:text-lg font-cyber font-bold text-left">${d}</span>`;
+                    ? `<div class="flex justify-between items-center w-full"><span class="text-sm sm:text-xl font-cyber font-semibold text-pink-400">${d}</span><span class="text-[10px] sm:text-xs bg-pink-400 text-slate-950 font-normal px-1.5 py-0.5 rounded">今</span></div>`
+                    : `<span class="text-sm sm:text-xl font-cyber font-normal text-left">${d}</span>`;
 
                 html += `<div class="${cellClasses}" ${clickAttr}>${dayHeader}${badgeHtml}</div>`;
             }
