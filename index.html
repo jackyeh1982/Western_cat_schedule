@@ -32,136 +32,14 @@
 
     <!-- ==================== Tailwind CSS 框架與自訂主題色設定 ==================== -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    //*****// [可修改字型] 自訂字體家族：sans 為一般中英文字體，cyber 為數字與科技感標題字體 //*****//
-                    fontFamily: {
-                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
-                        cyber: ['Orbitron', 'Rajdhani', 'monospace'],
-                    },
-                    colors: {
-                        cyber: {
-                            cyan: '#00f0ff',      // 霓虹青色
-                            pink: '#ff007f',      // 霓虹粉紅色
-                            purple: '#9d00ff',    // 霓虹紫色
-                            dark: '#060913',      // 深色主背景
-                            panel: 'rgba(12, 18, 34, 0.85)', // 面板半透明底色
-                            card: 'rgba(16, 24, 48, 0.65)'   // 卡片半透明底色
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="tailwind-config.js"></script>
 
     <!-- FontAwesome 6 圖示庫 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- //*****// [可修改字型] Google Fonts 雲端字型載入連結 //*****// -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        /* ==================== 基礎重置與背景網格 ==================== */
-        html {
-            scroll-behavior: smooth;
-        }
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            min-height: 100vh;
-            overflow-x: hidden;
-            background-color: #060913;
-            color: #f8fafc;
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(255, 0, 127, 0.08) 0%, transparent 45%),
-                linear-gradient(rgba(0, 240, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 240, 255, 0.025) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        /* ==================== 全局隱藏滾動捲軸外觀 (但保留完整滾動功能) ==================== */
-        html, body, *, .no-scrollbar {
-            -ms-overflow-style: none !important;  /* IE 和 Edge */
-            scrollbar-width: none !important;     /* Firefox */
-        }
-        html::-webkit-scrollbar,
-        body::-webkit-scrollbar,
-        *::-webkit-scrollbar,
-        .no-scrollbar::-webkit-scrollbar {
-            display: none !important;             /* Chrome, Safari 和 Opera */
-            width: 0 !important;
-            height: 0 !important;
-            background: transparent !important;
-        }
-
-        /* ==================== 玻璃擬態賽博面板與卡片樣式 ==================== */
-        .ui-panel {
-            background: rgba(12, 18, 34, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid rgba(0, 240, 255, 0.25);
-            border-bottom: 1px solid rgba(0, 240, 255, 0.25);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-        }
-
-        @media (min-width: 768px) {
-            .ui-panel {
-                border: 1px solid rgba(0, 240, 255, 0.25);
-            }
-        }
-
-        .ui-card {
-            background: rgba(16, 24, 48, 0.65);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(0, 240, 255, 0.15);
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        /* 滑鼠懸停或點擊卡片時的發光效果 */
-        .ui-card-interactive:hover, .ui-card-interactive:active {
-            border-color: rgba(0, 240, 255, 0.65);
-            background: rgba(20, 32, 64, 0.9);
-            box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
-            transform: translateY(-2px);
-        }
-
-        /* ==================== 導覽分頁按鈕選中狀態 ==================== */
-        .tab-btn.active {
-            background: rgba(0, 240, 255, 0.15);
-            border-color: #00f0ff;
-            color: #ffffff;
-            box-shadow: 0 0 16px rgba(0, 240, 255, 0.35), inset 0 0 8px rgba(0, 240, 255, 0.2);
-            text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
-        }
-
-        /* ==================== 6 色行程與假日標籤樣式 ==================== */
-        .event-red    { background: rgba(239, 68, 68, 0.22); border: 1px solid #ef4444; color: #fca5a5; } /* 例假 */
-        .event-green  { background: rgba(34, 197, 94, 0.22); border: 1px solid #22c55e; color: #86efac; } /* 休假 */
-        .event-yellow { background: rgba(234, 179, 8, 0.22); border: 1px solid #eab308; color: #fef08a; } /* 節日 */
-        .event-white  { background: rgba(255, 255, 255, 0.18); border: 1px solid #e2e8f0; color: #ffffff; } /* 支援 */
-        .event-purple { background: rgba(157, 0, 255, 0.22); border: 1px solid #9d00ff; color: #e9d5ff; } /* 活動 */
-        .event-pink   { background: rgba(255, 0, 127, 0.22); border: 1px solid #ff007f; color: #fecdd3; } /* 國定假日 */
-
-        /* ==================== 週末格子底色與文字顏色 ==================== */
-        .weekend-cell {
-            background-color: rgba(255, 0, 127, 0.06);
-            color: #ff77b7;
-        }
-
-        /* 標籤文字自動換行、置中與行高設定 */
-        .event-badge-text {
-            display: block;
-            word-break: break-word;
-            text-align: center;
-            line-height: 1.25;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="flex flex-col selection:bg-cyan-400 selection:text-slate-950">
 
@@ -170,21 +48,21 @@
         <div class="w-full max-w-6xl mx-auto flex-1 md:flex-none flex flex-col justify-start">
             
             <!-- ==================== HERO 頂部資訊區塊 ==================== -->
-            <header class="w-full flex-1 md:flex-none flex flex-col items-center justify-start text-center px-4 pt-6 pb-8 md:pt-8 md:pb-8 ui-panel md:rounded-3xl relative">
+            <header class="w-full flex-1 md:flex-none flex flex-col items-center justify-start text-center px-4 pt-6 pb-8 md:pt-8 md:pb-8 ui-panel hud-corners md:rounded-3xl relative">
                 
                 <!-- 右上角「系統公告」快捷按鈕 -->
                 <!-- //*****// [可修改字體大小/文字內容] 右上角公告按鈕文字與 text-xs //*****// -->
                 <button onclick="openAnnouncementModal(true)" 
                         aria-label="開啟系統公告"
-                        class="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow-[0_0_12px_rgba(245,158,11,0.25)] transition-all cursor-pointer">
+                        class="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/60 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow-[0_0_16px_rgba(245,158,11,0.35)] transition-all cursor-pointer">
                     <i class="fa-solid fa-bullhorn animate-pulse"></i>
                     <span class="hidden sm:inline">系統公告</span>
-                    <span id="announcementUnreadDot" class="w-2 h-2 rounded-full bg-pink-500 shadow-[0_0_6px_#ff007f]"></span>
+                    <span id="announcementUnreadDot" class="w-2 h-2 rounded-full bg-pink-500 shadow-[0_0_8px_#ff007f]"></span>
                 </button>
 
                 <!-- 頭像區塊 -->
-                <div class="relative mb-3.5">
-                    <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 shadow-[0_0_25px_rgba(0,240,255,0.45)]">
+                <div class="relative mb-3.5 hero-avatar-float">
+                    <div class="avatar-cyber-ring w-24 h-24 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 shadow-[0_0_25px_rgba(0,240,255,0.45)]">
                         <!-- //*****// [可修改文字內容] 頭像圖片路徑 src 與載入失敗替代文字 //*****// -->
                         <img id="heroImage" 
                              src="images/IMG_439223.png" 
@@ -192,16 +70,16 @@
                              class="w-full h-full object-cover rounded-full border-2 border-slate-900 bg-slate-900"
                              onerror="this.onerror=null; this.src='https://placehold.co/400x400/0f172a/00f0ff?text=西洋貓';">
                     </div>
-                    <span class="absolute bottom-1 right-1.5 bg-emerald-400 border-2 border-slate-900 w-4 h-4 rounded-full shadow-[0_0_10px_#34d399]" title="系統連線正常"></span>
+                    <span class="absolute bottom-1 right-1.5 bg-emerald-400 border-2 border-slate-900 w-4 h-4 rounded-full shadow-[0_0_12px_#34d399]" title="系統連線正常"></span>
                 </div>
 
                 <!-- 主標題與副標題 -->
                 <!-- //*****// [可修改字體大小/文字內容] 網站主標題文字與 text-2xl sm:text-4xl //*****// -->
-                <h1 class="text-2xl sm:text-4xl font-black tracking-wider text-white mb-1.5 drop-shadow-[0_0_12px_rgba(0,240,255,0.6)]">
+                <h1 class="cyber-title-glow text-2xl sm:text-4xl font-black tracking-wider text-white mb-1.5 drop-shadow-[0_0_16px_rgba(0,240,255,0.75)]">
                     西洋貓 - 班表
                 </h1>
                 <!-- //*****// [可修改字體大小/文字內容] 網站副標題文字與 text-xs sm:text-sm //*****// -->
-                <p class="text-cyan-300/80 text-xs sm:text-sm max-w-md mb-5 font-medium tracking-wide">
+                <p class="text-cyan-300/90 text-xs sm:text-sm max-w-md mb-5 font-medium tracking-wide">
                     HTML5 跨平台響應式設計 · 班表、假日與特休即時管理
                 </p>
 
@@ -209,14 +87,14 @@
                 <div class="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6">
                     
                     <!-- GMT+8 即時時間卡片 -->
-                    <article class="ui-card p-3.5 sm:p-4 rounded-2xl flex flex-col justify-center items-center border-cyan-500/30">
+                    <article class="ui-card hud-corners p-3.5 sm:p-4 rounded-2xl flex flex-col justify-center items-center border-cyan-400/40">
                         <!-- //*****// [可修改字型/字體大小/文字內容] 時鐘標題文字、font-cyber 與 text-sm //*****// -->
                         <div class="flex items-center space-x-1.5 text-cyan-400 mb-1">
                             <i class="fa-regular fa-clock text-xs sm:text-sm"></i>
                             <span class="text-sm font-bold tracking-wider uppercase font-cyber">GMT+8 台灣標準時間</span>
                         </div>
                         <!-- //*****// [可修改字型/字體大小] 時鐘數字 font-cyber 與 text-2xl sm:text-3xl //*****// -->
-                        <time id="gmt8Clock" class="text-2xl sm:text-3xl font-cyber font-black text-white tracking-widest my-0.5 drop-shadow-[0_0_8px_rgba(0,240,255,0.5)]">
+                        <time id="gmt8Clock" class="text-2xl sm:text-3xl font-cyber font-black text-white tracking-widest my-0.5 drop-shadow-[0_0_12px_rgba(0,240,255,0.7)]">
                             00:00:00
                         </time>
                         <!-- //*****// [可修改字體大小] 日期顯示文字 text-xs //*****// -->
@@ -226,7 +104,7 @@
                     </article>
 
                     <!-- 自定義活動倒數卡片 -->
-                    <article class="ui-card p-3.5 sm:p-4 rounded-2xl flex flex-col justify-center items-center border-pink-500/30">
+                    <article class="ui-card hud-corners p-3.5 sm:p-4 rounded-2xl flex flex-col justify-center items-center border-pink-500/40">
                         <!-- //*****// [可修改字型/字體大小/文字內容] 倒數標題 font-cyber、text-sm (文字亦可於 JS CONFIG_COUNTDOWN 修改) //*****// -->
                         <div class="flex items-center space-x-1.5 text-pink-400 mb-1">
                             <i class="fa-solid fa-hourglass-half text-xs sm:text-sm"></i>
@@ -235,22 +113,22 @@
                         <!-- //*****// [可修改字型/字體大小/文字內容] 倒數數字 font-cyber、text-base sm:text-lg 與單位文字 (天/時/分/秒) text-xs //*****// -->
                         <div class="flex items-center space-x-1.5 font-cyber my-0.5" aria-label="倒數計時">
                             <div class="flex flex-col items-center">
-                                <span id="cdDays" class="text-base sm:text-lg font-bold text-white bg-slate-900/90 px-2 py-0.5 rounded-lg border border-cyan-500/30">00</span>
+                                <span id="cdDays" class="text-base sm:text-lg font-bold text-white bg-slate-950/95 px-2 py-0.5 rounded-lg border border-cyan-400/45 shadow-[0_0_10px_rgba(0,240,255,0.2)]">00</span>
                                 <span class="text-xs text-slate-400 mt-0.5">天</span>
                             </div>
                             <span class="text-pink-400 font-bold pb-3.5">:</span>
                             <div class="flex flex-col items-center">
-                                <span id="cdHours" class="text-base sm:text-lg font-bold text-white bg-slate-900/90 px-2 py-0.5 rounded-lg border border-cyan-500/30">00</span>
+                                <span id="cdHours" class="text-base sm:text-lg font-bold text-white bg-slate-950/95 px-2 py-0.5 rounded-lg border border-cyan-400/45 shadow-[0_0_10px_rgba(0,240,255,0.2)]">00</span>
                                 <span class="text-xs text-slate-400 mt-0.5">時</span>
                             </div>
                             <span class="text-pink-400 font-bold pb-3.5">:</span>
                             <div class="flex flex-col items-center">
-                                <span id="cdMinutes" class="text-base sm:text-lg font-bold text-white bg-slate-900/90 px-2 py-0.5 rounded-lg border border-cyan-500/30">00</span>
+                                <span id="cdMinutes" class="text-base sm:text-lg font-bold text-white bg-slate-950/95 px-2 py-0.5 rounded-lg border border-cyan-400/45 shadow-[0_0_10px_rgba(0,240,255,0.2)]">00</span>
                                 <span class="text-xs text-slate-400 mt-0.5">分</span>
                             </div>
                             <span class="text-pink-400 font-bold pb-3.5">:</span>
                             <div class="flex flex-col items-center">
-                                <span id="cdSeconds" class="text-base sm:text-lg font-bold text-white bg-slate-900/90 px-2 py-0.5 rounded-lg border border-cyan-500/30">00</span>
+                                <span id="cdSeconds" class="text-base sm:text-lg font-bold text-white bg-slate-950/95 px-2 py-0.5 rounded-lg border border-cyan-400/45 shadow-[0_0_10px_rgba(0,240,255,0.2)] transition-transform">00</span>
                                 <span class="text-xs text-slate-400 mt-0.5">秒</span>
                             </div>
                         </div>
@@ -262,9 +140,9 @@
                 <button type="button" 
                         onclick="scrollToContentContainer()" 
                         aria-label="滑動進入班表與內容區塊"
-                        class="mt-1 px-4 py-2 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+                        class="mt-1 px-5 py-2 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/55 text-cyan-200 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-[0_0_20px_rgba(0,240,255,0.32)]">
                     <span>向上滑動檢視班表與特休</span>
-                    <i class="fa-solid fa-angles-down animate-bounce text-cyan-400"></i>
+                    <i class="fa-solid fa-angles-down animate-bounce text-cyan-300"></i>
                 </button>
 
             </header>
@@ -302,19 +180,19 @@
         <main class="w-full flex-1">
             
             <!-- ==================== 分頁 1：貓貓班表 ==================== -->
-            <section id="tabContent1" role="tabpanel" aria-labelledby="tabBtn1" class="tab-content w-full">
-                <div class="w-full ui-panel md:rounded-3xl p-3 sm:p-6">
+            <section id="tabContent1" role="tabpanel" aria-labelledby="tabBtn1" class="tab-content tab-panel-animate w-full">
+                <div class="w-full ui-panel hud-corners md:rounded-3xl p-3 sm:p-6">
                     
                     <!-- 月份切換控制列 -->
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 pb-3 border-b border-cyan-500/20">
                         <div class="flex items-center justify-between w-full sm:w-auto gap-3">
                             <!-- //*****// [可修改字型/字體大小/文字內容] 班表年月標題 text-lg sm:text-2xl、font-cyber 與「年 / 月班表」文字 //*****// -->
                             <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-calendar-days text-cyan-400"></i>
+                                <i class="fa-solid fa-calendar-days text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.7)]"></i>
                                 <span><span id="currentYearDisplay" class="text-cyan-400 font-cyber">2026</span> 年 <span id="currentMonthDisplay" class="text-white font-cyber">1</span> 月班表</span>
                             </h2>
                             <!-- //*****// [可修改字體大小/文字內容] 排班週期徽章文字與 text-xs sm:text-sm //*****// -->
-                            <span class="text-xs sm:text-sm bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 px-3 py-1 rounded-full font-semibold">
+                            <span class="text-xs sm:text-sm bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 px-3 py-1 rounded-full font-semibold shadow-[0_0_12px_rgba(0,240,255,0.2)]">
                                 板橋中正 12/06～01/02
                             </span>
                         </div>
@@ -326,7 +204,7 @@
                                 <i class="fa-solid fa-chevron-left text-[10px]"></i>
                                 <span>上個月</span>
                             </button>
-                            <button onclick="resetToToday()" aria-label="回到今天" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-xs font-bold text-cyan-300 hover:bg-cyan-500/30 flex items-center justify-center space-x-1.5 transition-colors cursor-pointer">
+                            <button onclick="resetToToday()" aria-label="回到今天" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/55 text-xs font-bold text-cyan-300 hover:bg-cyan-500/30 flex items-center justify-center space-x-1.5 transition-colors cursor-pointer shadow-[0_0_12px_rgba(0,240,255,0.22)]">
                                 <i class="fa-solid fa-rotate-right text-[10px]"></i>
                                 <span>今天</span>
                             </button>
@@ -368,13 +246,13 @@
                         <!-- 星期標題列 -->
                         <!-- //*****// [可修改字體大小/文字內容] 星期表頭 (日~六) 與 text-xs sm:text-base //*****// -->
                         <div class="grid grid-cols-7 gap-1 text-center text-xs sm:text-base font-extrabold mb-2">
-                            <div class="py-1.5 text-pink-400 bg-pink-500/10 rounded-lg">日</div>
-                            <div class="py-1.5 text-slate-300">一</div>
-                            <div class="py-1.5 text-slate-300">二</div>
-                            <div class="py-1.5 text-slate-300">三</div>
-                            <div class="py-1.5 text-slate-300">四</div>
-                            <div class="py-1.5 text-slate-300">五</div>
-                            <div class="py-1.5 text-pink-400 bg-pink-500/10 rounded-lg">六</div>
+                            <div class="py-1.5 text-pink-400 bg-pink-500/10 border border-pink-500/20 rounded-lg">日</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">一</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">二</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">三</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">四</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">五</div>
+                            <div class="py-1.5 text-pink-400 bg-pink-500/10 border border-pink-500/20 rounded-lg">六</div>
                         </div>
 
                         <!-- 動態日期網格 (由下方 JS renderCalendar 函式生成) -->
@@ -389,18 +267,18 @@
 
             <!-- ==================== 分頁 2：台灣國定假日 ==================== -->
             <section id="tabContent2" role="tabpanel" aria-labelledby="tabBtn2" class="tab-content w-full hidden">
-                <div class="w-full ui-panel md:rounded-3xl p-3 sm:p-6">
+                <div class="w-full ui-panel hud-corners md:rounded-3xl p-3 sm:p-6">
                     
                     <!-- 月份切換控制列 -->
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 pb-3 border-b border-pink-500/20">
                         <div class="flex items-center justify-between w-full sm:w-auto gap-3">
                             <!-- //*****// [可修改字型/字體大小/文字內容] 假日年月標題 text-lg sm:text-2xl、font-cyber 與「年 / 月假日」文字 //*****// -->
                             <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-flag text-pink-500"></i>
+                                <i class="fa-solid fa-flag text-pink-500 drop-shadow-[0_0_8px_rgba(255,0,127,0.7)]"></i>
                                 <span><span id="holidayYearDisplay" class="text-pink-400 font-cyber">2026</span> 年 <span id="holidayMonthDisplay" class="text-white font-cyber">1</span> 月假日</span>
                             </h2>
                             <!-- //*****// [可修改字體大小/文字內容] 行事曆地區標籤文字與 text-xs sm:text-sm //*****// -->
-                            <span class="text-xs sm:text-sm bg-pink-500/20 text-pink-300 border border-pink-500/40 px-3 py-1 rounded-full font-semibold">
+                            <span class="text-xs sm:text-sm bg-pink-500/20 text-pink-300 border border-pink-500/50 px-3 py-1 rounded-full font-semibold shadow-[0_0_12px_rgba(255,0,127,0.2)]">
                                 台灣行事曆
                             </span>
                         </div>
@@ -411,7 +289,7 @@
                                 <i class="fa-solid fa-chevron-left text-[10px]"></i>
                                 <span>上個月</span>
                             </button>
-                            <button onclick="resetHolidayToToday()" aria-label="回到今天" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl bg-pink-500/20 border border-pink-500/40 text-xs font-bold text-pink-300 hover:bg-pink-500/30 flex items-center justify-center space-x-1.5 transition-colors cursor-pointer">
+                            <button onclick="resetHolidayToToday()" aria-label="回到今天" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl bg-pink-500/20 border border-pink-500/55 text-xs font-bold text-pink-300 hover:bg-pink-500/30 flex items-center justify-center space-x-1.5 transition-colors cursor-pointer shadow-[0_0_12px_rgba(255,0,127,0.22)]">
                                 <i class="fa-solid fa-rotate-right text-[10px]"></i>
                                 <span>今天</span>
                             </button>
@@ -437,13 +315,13 @@
                     <div id="holidaySwipeArea" class="w-full ui-card rounded-2xl p-1.5 sm:p-4 select-none">
                         <!-- //*****// [可修改字體大小/文字內容] 假日星期表頭 (日~六) 與 text-xs sm:text-base //*****// -->
                         <div class="grid grid-cols-7 gap-1 text-center text-xs sm:text-base font-extrabold mb-2">
-                            <div class="py-1.5 text-pink-400 bg-pink-500/10 rounded-lg">日</div>
-                            <div class="py-1.5 text-slate-300">一</div>
-                            <div class="py-1.5 text-slate-300">二</div>
-                            <div class="py-1.5 text-slate-300">三</div>
-                            <div class="py-1.5 text-slate-300">四</div>
-                            <div class="py-1.5 text-slate-300">五</div>
-                            <div class="py-1.5 text-pink-400 bg-pink-500/10 rounded-lg">六</div>
+                            <div class="py-1.5 text-pink-400 bg-pink-500/10 border border-pink-500/20 rounded-lg">日</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">一</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">二</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">三</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">四</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">五</div>
+                            <div class="py-1.5 text-pink-400 bg-pink-500/10 border border-pink-500/20 rounded-lg">六</div>
                         </div>
                         <!-- 動態假日網格 (由下方 JS renderHolidayCalendar 函式生成) -->
                         <div id="holidayCalendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center"></div>
@@ -453,16 +331,16 @@
 
             <!-- ==================== 分頁 3：犀利貓特休專區 ==================== -->
             <section id="tabContent3" role="tabpanel" aria-labelledby="tabBtn3" class="tab-content w-full hidden">
-                <div class="w-full ui-panel md:rounded-3xl p-4 sm:p-6 text-center flex flex-col items-center">
+                <div class="w-full ui-panel hud-corners md:rounded-3xl p-4 sm:p-6 text-center flex flex-col items-center">
                     
                     <!-- 標題區 -->
-                    <div class="mb-5 pb-3 border-b border-slate-800 w-full flex flex-col items-center">
+                    <div class="mb-5 pb-3 border-b border-purple-500/25 w-full flex flex-col items-center">
                         <!-- //*****// [可修改字型/字體大小/文字內容] 年度週期標籤 font-cyber、text-xs //*****// -->
-                        <span class="px-3.5 py-1 bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs rounded-full font-cyber mb-2">
+                        <span class="px-3.5 py-1 bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 text-xs rounded-full font-cyber mb-2 shadow-[0_0_12px_rgba(0,240,255,0.2)]">
                             2026 - 2027 年度週期
                         </span>
                         <!-- //*****// [可修改字體大小/文字內容] 特休專區主標題與 text-xl sm:text-3xl //*****// -->
-                        <h2 class="text-xl sm:text-3xl font-bold text-white flex items-center justify-center gap-2">
+                        <h2 class="text-xl sm:text-3xl font-bold text-white flex items-center justify-center gap-2 drop-shadow-[0_0_12px_rgba(0,240,255,0.45)]">
                             <i class="fa-solid fa-cat text-cyan-400"></i> 犀利貓特休專區
                         </h2>
                         <!-- //*****// [可修改字體大小/文字內容] 特休專區副標題與 text-xs sm:text-sm //*****// -->
@@ -470,28 +348,28 @@
                     </div>
 
                     <!-- 4 項關鍵數據指標卡 -->
-                    <!-- //*****// [可修改字型/字體大小/文字內容] 4 項特休統計數字 (15/9.5/0/5.5)、標題與 text-2xl sm:text-3xl、text-xs //*****// -->
+                    <!-- //*****// [可修改字型/字體大小/文字內容] 4 項特休統計數字 (15/10.5/0/4.5)、標題與 text-2xl sm:text-3xl、text-xs //*****// -->
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6 w-full max-w-3xl">
-                        <div class="ui-card p-4 rounded-2xl flex flex-col items-center justify-center">
+                        <div class="ui-card hud-corners p-4 rounded-2xl flex flex-col items-center justify-center">
                             <span class="text-xs text-slate-400 mb-1">年度總額度</span>
                             <span class="text-2xl sm:text-3xl font-extrabold text-white font-cyber">15 <span class="text-xs text-slate-400 font-sans font-normal">天</span></span>
                         </div>
-                        <div class="ui-card p-4 rounded-2xl flex flex-col items-center justify-center">
+                        <div class="ui-card hud-corners p-4 rounded-2xl flex flex-col items-center justify-center">
                             <span class="text-xs text-slate-400 mb-1">已使用特休</span>
-                            <span class="text-2xl sm:text-3xl font-extrabold text-purple-400 font-cyber">9.5 <span class="text-xs text-slate-400 font-sans font-normal">天</span></span>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-purple-400 font-cyber drop-shadow-[0_0_8px_rgba(157,0,255,0.6)]">10.5 <span class="text-xs text-slate-400 font-sans font-normal">天</span></span>
                         </div>
-                        <div class="ui-card p-4 rounded-2xl flex flex-col items-center justify-center">
+                        <div class="ui-card hud-corners p-4 rounded-2xl flex flex-col items-center justify-center">
                             <span class="text-xs text-slate-400 mb-1">審核中</span>
                             <span class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-cyber">0 <span class="text-xs text-slate-400 font-sans font-normal">天</span></span>
                         </div>
-                        <div class="ui-card p-4 rounded-2xl flex flex-col items-center justify-center border-cyan-500/50 bg-cyan-500/10 shadow-[0_0_15px_rgba(0,240,255,0.15)]">
+                        <div class="ui-card hud-corners today-pulse-cyan p-4 rounded-2xl flex flex-col items-center justify-center border-cyan-400/60 bg-cyan-500/15 shadow-[0_0_22px_rgba(0,240,255,0.28)]">
                             <span class="text-xs text-cyan-300 mb-1 font-bold">目前剩餘</span>
-                            <span class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-cyber">5.5 <span class="text-xs text-cyan-200 font-sans font-normal">天</span></span>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-cyan-300 font-cyber drop-shadow-[0_0_10px_rgba(0,240,255,0.75)]">4.5 <span class="text-xs text-cyan-200 font-sans font-normal">天</span></span>
                         </div>
                     </div>
 
                     <!-- 規則說明與明細表容器 -->
-                    <div class="ui-card p-4 sm:p-7 rounded-3xl space-y-5 text-slate-300 w-full max-w-3xl flex flex-col items-center border-cyan-500/30">
+                    <div class="ui-card p-4 sm:p-7 rounded-3xl space-y-5 text-slate-300 w-full max-w-3xl flex flex-col items-center border-cyan-400/40">
                         
                         <!-- //*****// [可修改字體大小/文字內容] 規則區塊小標題與 text-lg sm:text-2xl //*****// -->
                         <h3 class="text-lg sm:text-2xl font-extrabold text-cyan-300 flex items-center justify-center gap-2 border-b border-slate-700/60 pb-3 w-full">
@@ -501,21 +379,21 @@
                         <!-- //*****// [可修改字型/字體大小/文字內容] 特休總天數與計算起訖日期 //*****// -->
                         <div class="space-y-2 text-center font-bold py-1">
                             <p class="text-white text-base sm:text-xl">
-                                年度特別休假日 <span class="text-emerald-400 font-extrabold text-2xl sm:text-3xl font-cyber mx-1">15</span> 天
+                                年度特別休假日 <span class="text-emerald-400 font-extrabold text-2xl sm:text-3xl font-cyber mx-1 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]">15</span> 天
                             </p>
                             <p class="text-slate-400 text-xs sm:text-sm">計算週期（起始日至下年度到期日）：</p>
-                            <div class="font-cyber text-cyan-300 text-sm sm:text-xl font-black bg-slate-900/90 py-2.5 px-4 sm:px-6 rounded-2xl border border-cyan-500/40 inline-block">
+                            <div class="font-cyber text-cyan-300 text-sm sm:text-xl font-black bg-slate-950/95 py-2.5 px-4 sm:px-6 rounded-2xl border border-cyan-400/50 inline-block shadow-[0_0_18px_rgba(0,240,255,0.2)]">
                                 2026/04/06 (首日)<br>—<br>2027/04/05 (尾日)
                             </div>
                         </div>
 
                         <!-- 快速聯絡與回報卡片 -->
-                        <div class="p-4 sm:p-5 bg-slate-900/90 rounded-2xl border border-slate-700/80 w-full max-w-md space-y-3 shadow-lg">
+                        <div class="p-4 sm:p-5 bg-slate-950/90 rounded-2xl border border-cyan-500/30 w-full max-w-md space-y-3 shadow-lg">
                             <!-- //*****// [可修改字體大小/文字內容] Google 表單連結網址 href、按鈕文字與 text-sm sm:text-base //*****// -->
                             <a href="https://docs.google.com/forms/d/e/1FAIpQLSep_r4ye7pbrpHbfHNbH03dmJzIpgh7Ssurp01mKJmFeGh0ig/viewform?hl=zh_TW&pli=1" 
                                target="_blank" 
                                rel="noopener noreferrer"
-                               class="w-full py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 text-sm sm:text-base font-bold inline-flex items-center justify-center gap-2 transition-all">
+                               class="w-full py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/60 text-amber-300 text-sm sm:text-base font-bold inline-flex items-center justify-center gap-2 transition-all shadow-[0_0_14px_rgba(245,158,11,0.2)]">
                                 <i class="fa-solid fa-file-pen"></i>
                                 <span>開啟組裝三課請假回報表單</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
@@ -523,11 +401,11 @@
 
                             <!-- //*****// [可修改字型/字體大小/文字內容] 聯絡窗口姓名與電話號碼 (tel: 與顯示文字) //*****// -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs sm:text-sm">
-                                <a href="tel:0903133940" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 transition-colors">
+                                <a href="tel:0903133940" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 text-slate-200 transition-colors">
                                     <i class="fa-solid fa-phone text-cyan-400 text-sm"></i>
                                     <span>佳宏課長：<strong class="font-cyber text-white">0903133940</strong></span>
                                 </a>
-                                <a href="tel:0903368917" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 transition-colors">
+                                <a href="tel:0903368917" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 text-slate-200 transition-colors">
                                     <i class="fa-solid fa-phone text-cyan-400 text-sm"></i>
                                     <span>小豪組長：<strong class="font-cyber text-white">0903368917</strong></span>
                                 </a>
@@ -535,23 +413,23 @@
                         </div>
 
                         <!-- 響應式請假紀錄明細表 -->
-                        <div class="w-full overflow-x-auto no-scrollbar rounded-2xl border border-slate-700/80 shadow-xl">
+                        <div class="w-full overflow-x-auto no-scrollbar rounded-2xl border border-cyan-500/35 shadow-xl">
                             <!-- //*****// [可修改字型/字體大小/文字內容] 明細表表頭文字與 text-sm sm:text-base //*****// -->
                             <table class="w-full border-collapse text-center text-sm sm:text-base">
                                 <thead>
-                                    <tr class="bg-slate-900 text-cyan-300 border-b border-slate-700">
+                                    <tr class="bg-slate-950 text-cyan-300 border-b border-slate-700">
                                         <th colspan="3" class="py-3 px-2 font-cyber font-bold text-base sm:text-lg text-emerald-400">
                                             2026/04/06 &rarr; 2027/04/05
                                         </th>
                                     </tr>
-                                    <tr class="bg-slate-800/80 text-slate-300 border-b border-slate-700 text-xs sm:text-sm">
+                                    <tr class="bg-slate-900/90 text-slate-300 border-b border-slate-700 text-xs sm:text-sm">
                                         <th scope="col" class="w-1/3 py-2.5 px-2 font-bold">日期 / 說明</th>
                                         <th scope="col" class="w-1/3 py-2.5 px-2 font-bold">扣抵天數</th>
                                         <th scope="col" class="w-1/3 py-2.5 px-2 font-bold">剩餘額度</th>
                                     </tr>
                                 </thead>
                                 <!-- 表格資料列 (由下方 JS CONFIG_LEAVE_RECORDS 陣列自動渲染) -->
-                                <tbody id="leaveRecordsBody" class="divide-y divide-slate-800/80 bg-slate-900/40 font-medium">
+                                <tbody id="leaveRecordsBody" class="divide-y divide-slate-800/80 bg-slate-950/50 font-medium">
                                 </tbody>
                             </table>
                         </div>
@@ -583,7 +461,7 @@
          aria-modal="true" 
          aria-labelledby="modalDate"
          class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200 px-3 sm:px-6">
-        <div id="modalContainer" class="ui-panel p-5 sm:p-8 rounded-3xl max-w-xl w-full border border-cyan-500/50 shadow-[0_0_50px_rgba(0,240,255,0.2)] relative transform scale-95 transition-transform duration-200">
+        <div id="modalContainer" class="ui-panel hud-corners p-5 sm:p-8 rounded-3xl max-w-xl w-full border border-cyan-400/60 shadow-[0_0_55px_rgba(0,240,255,0.28)] relative transform scale-95 transition-transform duration-200">
             <!-- 關閉按鈕 -->
             <button onclick="closeModal()" aria-label="關閉視窗" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors w-10 h-10 flex items-center justify-center rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 cursor-pointer">
                 <i class="fa-solid fa-xmark text-lg"></i>
@@ -607,7 +485,7 @@
          aria-modal="true" 
          aria-labelledby="announcementTitle"
          class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200 px-3 sm:px-6">
-        <div id="announcementContainer" class="ui-panel p-5 sm:p-7 rounded-3xl max-w-lg w-full border border-amber-400/50 shadow-[0_0_50px_rgba(245,158,11,0.25)] relative transform scale-95 transition-transform duration-200">
+        <div id="announcementContainer" class="ui-panel hud-corners p-5 sm:p-7 rounded-3xl max-w-lg w-full border border-amber-400/60 shadow-[0_0_55px_rgba(245,158,11,0.3)] relative transform scale-95 transition-transform duration-200">
             <!-- 右上角關閉按鈕 -->
             <button onclick="closeAnnouncementModal()" aria-label="關閉公告視窗" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors w-9 h-9 flex items-center justify-center rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 cursor-pointer">
                 <i class="fa-solid fa-xmark text-base"></i>
@@ -646,7 +524,7 @@
                     <input type="checkbox" id="muteAnnouncementToday" class="w-4 h-4 rounded border-slate-600 bg-slate-900 text-cyan-400 focus:ring-cyan-500">
                     <span>今日不再自動跳出此公告</span>
                 </label>
-                <button onclick="closeAnnouncementModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-[0_0_15px_rgba(0,240,255,0.4)] transition-all cursor-pointer">
+                <button onclick="closeAnnouncementModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-500 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-[0_0_20px_rgba(0,240,255,0.5)] transition-all cursor-pointer">
                     我知道了
                 </button>
             </div>
@@ -654,765 +532,9 @@
     </div>
 
     <!-- ==================== JAVASCRIPT 核心邏輯與資料設定區 ==================== -->
-    <script>
-        //*****// [可修改文字內容] 系統彈窗公告設定 (包含日期標籤、簡短摘要與點擊展開的詳細內容) //*****//
-        const CONFIG_ANNOUNCEMENT = {
-            enabled: true,                           // true: 開啟自動彈窗 | false: 關閉自動彈窗 (仍可點右上角按鈕檢視)
-            version: "2026-12-07-v2",                // 公告版本編號 (更新公告時請修改此字串，例如 v3)
-            badge: "SYSTEM NOTICE",                  // 頂部英文小標籤
-            updateDate: "2026/12/07 更新",           // 頂部更新日期標籤
-            title: "最新消息與班表公告",              // 公告主標題
-            items: [
-                {
-                    date: "2026/12/06",              // 該則公告的日期標籤
-                    tag: "班表異動",
-                    tagColor: "emerald",                // 可選: cyan 青色 | pink 粉紅色 | amber 橙黃色 | emerald 翡翠綠
-                    summary: "板橋中正新週期班表與支援日期公告", // 未展開時顯示的簡短標題
-                    text: "目前排班週期為【板橋中正 12/06～01/02】，支援板橋文化店日期為 12/06 與 12/20，請留意出勤時間。" // 點擊後展開的詳細內容
-                },
-                {
-                    date: "2026/11/27",
-                    tag: "生日與活動",
-                    tagColor: "purple",
-                    summary: "2027/01/23 新日興尾牙",
-                    text: "11：30 入場 新莊典華 5F & 6F 新北市新莊區中央路469號"
-                },
-                {
-                    date: "2026/04/06",
-                    tag: "請假規範",
-                    tagColor: "pink",
-                    summary: "請假回報表單填寫與通報流程",
-                    text: "請假請務必提前填寫「組裝三課請假回報表單」並通知佳宏課長或小豪組長。"
-                }
-            ]
-        };
-
-        //*****// [可修改文字內容] 倒數計時器標題與目標時間設定 //*****//
-        const CONFIG_COUNTDOWN = {
-            title: "2027 新年倒數",                   // 倒數卡片顯示的標題文字
-            targetDate: "2027-01-01T00:00:00+08:00"  // 目標時間 (格式: YYYY-MM-DDTHH:mm:ss+08:00)
-        };
-
-        //*****// [可修改文字內容] 特休扣抵紀錄資料 (新增或修改此陣列，表格會自動更新) //*****//
-        const CONFIG_LEAVE_RECORDS = [
-            { date: '04/06 首日', used: 0, remaining: 15 },
-            { date: '04/22', used: 0.5, remaining: 14.5 },
-            { date: '05/08', used: 0.5, remaining: 14 },
-            { date: '05/18', used: 0.5, remaining: 13.5 },
-            { date: '06/04', used: 0.5, remaining: 13 },
-            { date: '06/12', used: 0.5, remaining: 12.5 },
-            { date: '07/15', used: 0.5, remaining: 12 },
-            { date: '08/03', used: 1, remaining: 11 },
-            { date: '08/19', used: 0.5, remaining: 10.5 },
-            { date: '09/09、10、11', used: 3, remaining: 7.5 },
-            { date: '10/08', used: 0.5, remaining: 7 },
-            { date: '11/06', used: 0.5, remaining: 6.5 },
-            { date: '11/27', used: 1, remaining: 5.5 },
-            { date: '04/05 尾日', used: 0, remaining: 5.5 }
-        ];
-
-        //*****// [可修改文字內容] 班表行程資料 (支援同一天多筆行程；color 可選 white/green/red/yellow/purple) //*****//
-        const CONFIG_EVENTS = [
-            // 支援行程 (white)
-            { date: '2026-06-09', title: '支援樹林中山', desc: '樹林中山店支援勤務。', color: 'white' },
-            { date: '2026-06-10', title: '支援樹林中山', desc: '樹林中山店支援勤務。', color: 'white' },
-            { date: '2026-06-14', title: '支援板橋四川', desc: '板橋四川店支援勤務。', color: 'white' },
-            { date: '2026-07-11', title: '支援板橋文化', desc: '板橋文化店支援勤務。', color: 'white' },
-            { date: '2026-07-14', title: '支援板橋華江', desc: '板橋華江店支援勤務。', color: 'white' },
-            { date: '2026-07-24', title: '支援板橋文化', desc: '板橋文化店支援勤務。', color: 'white' },
-            { date: '2026-07-29', title: '支援板橋華江', desc: '板橋華江店支援勤務。', color: 'white' },
-            { date: '2026-08-02', title: '支援板橋文化', desc: '板橋文化店支援勤務。', color: 'white' },
-            { date: '2026-08-17', title: '支援樹林篤行', desc: '樹林篤行店支援勤務。', color: 'white' },
-            { date: '2026-08-30', title: '支援板橋中正', desc: '板橋中正店支援勤務。', color: 'white' },
-            { date: '2026-08-31', title: '支援板橋中正', desc: '板橋中正店支援勤務。', color: 'white' },
-            { date: '2026-09-02', title: '支援板橋華江', desc: '板橋華江店支援勤務。', color: 'white' },
-            { date: '2026-09-15', title: '支援板橋華江', desc: '板橋華江店支援勤務。', color: 'white' },
-            { date: '2026-09-29', title: '支援板橋華江', desc: '板橋華江店支援勤務。', color: 'white' },
-            { date: '2026-09-30', title: '支援板橋華江', desc: '板橋華江店支援勤務。', color: 'white' },
-            { date: '2026-11-11', title: '支援板橋中正', desc: '板橋中正店支援勤務。', color: 'white' },
-            { date: '2026-11-12', title: '支援板橋中正', desc: '板橋中正店支援勤務。', color: 'white' },
-            { date: '2026-11-20', title: '支援板橋中正', desc: '板橋中正店支援勤務。', color: 'white' },
-            { date: '2026-11-24', title: '支援板橋中正', desc: '板橋中正店支援勤務。', color: 'white' },
-            { date: '2026-11-25', title: '支援板橋中正', desc: '板橋中正店支援勤務。', color: 'white' },
-            { date: '2026-12-06', title: '支援板橋文化', desc: '板橋文化店支援勤務。', color: 'white' },
-            { date: '2026-12-20', title: '支援板橋文化', desc: '板橋文化店支援勤務。', color: 'white' },
-
-            // 休假 (green)
-            { date: '2026-05-04', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-05-08', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-05-09', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-05-12', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-05-13', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-05-17', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-05-18', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-05-22', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-05-23', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-05-27', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-05-30', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-06-03', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-06-06', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-06-11', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-06-12', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-06-15', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-06-16', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-06-22', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-06-27', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-06-30', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-07-01', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-07-04', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-07-08', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-07-12', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-07-15', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-07-16', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-07-19', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-07-22', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-07-26', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-07-30', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-08-05', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-08-08', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-08-12', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-08-13', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-08-16', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-08-21', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-08-24', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-08-29', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-09-01', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-09-05', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-09-10', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-09-17', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-09-20', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-09-26', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-09-27', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-10-02', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-10-06', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-10-07', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-10-08', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-10-09', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-10-13', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-10-14', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-10-19', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-10-25', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-10-28', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-11-07', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-11-13', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-11-19', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-11-27', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-12-04', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-12-11', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-12-17', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2026-12-26', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-            { date: '2027-01-02', title: '休假', desc: '胖胖豬休假。', color: 'green' },
-
-            // 例假 (red)
-            { date: '2026-11-02', title: '例假', desc: '胖胖豬例假。', color: 'red' },
-            { date: '2026-11-10', title: '例假', desc: '胖胖豬例假。', color: 'red' },
-            { date: '2026-11-18', title: '例假', desc: '胖胖豬例假。', color: 'red' },
-            { date: '2026-11-23', title: '例假', desc: '胖胖豬例假。', color: 'red' },
-            { date: '2026-11-29', title: '例假', desc: '胖胖豬例假。', color: 'red' },
-            { date: '2026-12-08', title: '例假', desc: '胖胖豬例假。', color: 'red' },
-            { date: '2026-12-14', title: '例假', desc: '胖胖豬例假。', color: 'red' },
-            { date: '2026-12-22', title: '例假', desc: '胖胖豬例假。', color: 'red' },
-            { date: '2026-12-27', title: '例假', desc: '胖胖豬例假。', color: 'red' },
-
-            // 節日 (yellow)
-            { date: '2026-11-28', title: '節日', desc: '胖胖豬節日。', color: 'yellow' },
-            { date: '2026-12-15', title: '節日', desc: '胖胖豬節日。', color: 'yellow' },
-            { date: '2026-12-25', title: '節日', desc: '胖胖豬節日。', color: 'yellow' },
-
-            // 生日與活動 (purple)
-            { date: '2026-09-10', title: '胖胖生日', desc: '西洋貓生日。', color: 'purple' },
-            { date: '2026-10-23', title: '胖胖生日', desc: '犀利貓生日。', color: 'purple' },
-            { date: '2027-01-23', title: '尾牙', desc: '新日興尾牙活動。', color: 'purple' },
-            { date: '2027-01-22', title: '台北<i class="fa-solid fa-cat text-purple-400"></i>博會', desc: '台北世貿 台北市信義區信義路五段5號', color: 'purple' },
-            { date: '2027-01-23', title: '台北<i class="fa-solid fa-cat text-purple-400"></i>博會', desc: '台北世貿 台北市信義區信義路五段5號', color: 'purple' },
-            { date: '2027-01-24', title: '台北<i class="fa-solid fa-cat text-purple-400"></i>博會', desc: '台北世貿 台北市信義區信義路五段5號', color: 'purple' },
-            { date: '2027-01-25', title: '台北<i class="fa-solid fa-cat text-purple-400"></i>博會', desc: '台北世貿 台北市信義區信義路五段5號', color: 'purple' },
-            { date: '2027-09-10', title: '胖胖生日', desc: '西洋貓生日。', color: 'purple' },
-            { date: '2027-10-23', title: '胖胖生日', desc: '犀利貓生日。', color: 'purple' }
-        ];
-
-        //*****// [可修改文字內容] 台灣國定假日資料庫 //*****//
-        const TAIWAN_HOLIDAYS_MAP = {
-            // 2026 國定假日
-            '2026-01-01': { title: '開國紀念日', desc: '元旦放假一天', type: '國定假日' },
-            '2026-02-14': { title: '春節連假', desc: '農曆春節連假首日', type: '連續假期' },
-            '2026-02-15': { title: '春節連假', desc: '農曆春節連假', type: '連續假期' },
-            '2026-02-16': { title: '除夕', desc: '農曆除夕圍爐團圓', type: '國定假日' },
-            '2026-02-17': { title: '春節初一', desc: '農曆正月初一', type: '國定假日' },
-            '2026-02-18': { title: '春節初二', desc: '農曆正月初二回娘家', type: '國定假日' },
-            '2026-02-19': { title: '春節初三', desc: '農曆正月初三', type: '國定假日' },
-            '2026-02-20': { title: '春節補假', desc: '春節彈性調整放假', type: '連續假期' },
-            '2026-02-21': { title: '春節連假', desc: '農曆春節連假', type: '連續假期' },
-            '2026-02-22': { title: '春節連假', desc: '農曆春節連假末日', type: '連續假期' },
-            '2026-02-28': { title: '和平紀念日', desc: '228 和平紀念日', type: '國定假日' },
-            '2026-03-01': { title: '228 連假', desc: '和平紀念日連假', type: '連續假期' },
-            '2026-03-02': { title: '228 補假', desc: '和平紀念日補假一天', type: '連續假期' },
-            '2026-04-03': { title: '兒童節補假', desc: '兒童節與清明節連假', type: '連續假期' },
-            '2026-04-04': { title: '兒童節', desc: '兒童節放假', type: '國定假日' },
-            '2026-04-05': { title: '清明節', desc: '民族掃墓節', type: '國定假日' },
-            '2026-04-06': { title: '清明節補假', desc: '清明連假補假', type: '連續假期' },
-            '2026-05-01': { title: '勞動節', desc: '勞工節放假', type: '特定節日' },
-            '2026-06-19': { title: '端午節', desc: '農曆五月初五端午節', type: '國定假日' },
-            '2026-06-20': { title: '端午連假', desc: '端午節連續假期', type: '連續假期' },
-            '2026-06-21': { title: '端午連假', desc: '端午節連續假期', type: '連續假期' },
-            '2026-09-25': { title: '中秋節', desc: '農曆八月十五中秋節', type: '國定假日' },
-            '2026-09-26': { title: '中秋連假', desc: '中秋節連續假期', type: '連續假期' },
-            '2026-09-27': { title: '中秋連假', desc: '中秋節連續假期', type: '連續假期' },
-            '2026-10-10': { title: '國慶日', desc: '中華民國國慶日', type: '國定假日' },
-            '2026-10-11': { title: '國慶連假', desc: '國慶日連續假期', type: '連續假期' },
-            '2026-10-12': { title: '國慶日補假', desc: '國慶日補假一天', type: '連續假期' },
-            '2026-12-25': { title: '行憲紀念日', desc: '行憲紀念日', type: '特定節日' },
-
-            // 2027 國定假日
-            '2027-02-04': { title: '小年夜', desc: '農曆春節連假首日', type: '連續假期' },
-            '2027-02-05': { title: '除夕', desc: '農曆除夕圍爐團圓', type: '國定假日' },
-            '2027-02-06': { title: '春節初一', desc: '農曆正月初一', type: '國定假日' },
-            '2027-02-07': { title: '春節初二', desc: '農曆正月初二', type: '國定假日' },
-            '2027-02-08': { title: '春節初三', desc: '農曆正月初三', type: '國定假日' },
-            '2027-02-09': { title: '春節初四', desc: '農曆春節連假', type: '連續假期' },
-            '2027-02-10': { title: '春節初五', desc: '農曆春節連假末日', type: '連續假期' },
-            '2027-03-01': { title: '228 補假', desc: '和平紀念日補假', type: '連續假期' },
-            '2027-04-06': { title: '兒童節補假', desc: '兒童節與清明節連假', type: '連續假期' },
-            '2027-04-30': { title: '勞動節補假', desc: '勞動節補假一日', type: '補假一日' },
-            '2027-06-09': { title: '端午節', desc: '農曆五月初五端午節', type: '國定假日' },
-            '2027-09-15': { title: '中秋節', desc: '農曆八月十五中秋節', type: '國定假日' },
-            '2027-10-11': { title: '國慶連假', desc: '國慶日補假', type: '連續假期' },
-            '2027-10-25': { title: '光復節', desc: '臺灣光復節', type: '國定假日' },
-            '2027-12-24': { title: '行憲紀念補假', desc: '行憲紀念日補假', type: '補假一日' },
-            '2027-12-31': { title: '開國紀念日補假', desc: '元旦補假一天', type: '補假一日' }
-        };
-
-        // 查詢指定日期是否為國定假日 (含每年固定陽曆節日自動推算)
-        function getHolidayInfo(dateStr) {
-            if (TAIWAN_HOLIDAYS_MAP[dateStr]) return TAIWAN_HOLIDAYS_MAP[dateStr];
-            const md = dateStr.slice(5);
-            //*****// [可修改文字內容] 每年固定陽曆節日名稱與說明 //*****//
-            const fixedHolidays = {
-                '01-01': { title: '開國紀念日', desc: '元旦放假一天', type: '國定假日' },
-                '02-28': { title: '和平紀念日', desc: '228 和平紀念日', type: '國定假日' },
-                '04-04': { title: '兒童節', desc: '兒童節放假', type: '國定假日' },
-                '04-05': { title: '清明節', desc: '民族掃墓節', type: '國定假日' },
-                '05-01': { title: '勞動節', desc: '勞工節', type: '國定節日' },
-                '09-28': { title: '教師節', desc: '至聖先師孔子誕辰紀念日', type: '國定節日' },
-                '10-10': { title: '國慶日', desc: '中華民國國慶日', type: '國定假日' },
-                '12-25': { title: '行憲紀念日', desc: '行憲紀念日', type: '國定節日' }
-            };
-            return fixedHolidays[md] || null;
-        }
-
-        // 全域狀態變數
-        let activeYear = 2026;
-        let activeMonth = 1;
-        let holidayYear = 2026;
-        let holidayMonth = 1;
-
-        // 取得台灣標準時間 (GMT+8) Date 物件，確保跨時區裝置日期判斷一致
-        function getGMT8Date() {
-            const now = new Date();
-            const utcTime = now.getTime() + (now.getTimezoneOffset() * 60000);
-            return new Date(utcTime + 28800000);
-        }
-
-        // =========================================================================
-        // 系統公告控制邏輯 (含日期標籤、點擊展開/收合詳細內容、今日不再顯示儲存)
-        // =========================================================================
-        function getTodayStr() {
-            const gmt8 = getGMT8Date();
-            return `${gmt8.getFullYear()}-${String(gmt8.getMonth() + 1).padStart(2, '0')}-${String(gmt8.getDate()).padStart(2, '0')}`;
-        }
-
-        // 切換單則公告詳細內容的展開與收合狀態
-        function toggleAnnouncementDetail(index) {
-            const detailEl = document.getElementById(`annDetail_${index}`);
-            const chevronEl = document.getElementById(`annChevron_${index}`);
-            const btnEl = document.getElementById(`annBtn_${index}`);
-            if (!detailEl || !chevronEl || !btnEl) return;
-
-            const isHidden = detailEl.classList.contains('hidden');
-            detailEl.classList.toggle('hidden', !isHidden);
-            chevronEl.classList.toggle('rotate-180', isHidden);
-            btnEl.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-        }
-
-        function openAnnouncementModal(forceOpen = false) {
-            try {
-                const storageKey = `announcement_muted_${CONFIG_ANNOUNCEMENT.version}`;
-                const mutedDate = window.localStorage ? window.localStorage.getItem(storageKey) : null;
-                const todayStr = getTodayStr();
-
-                // 若非手動點擊且今日已勾選不再顯示，則不自動彈出
-                if (!forceOpen && (!CONFIG_ANNOUNCEMENT.enabled || mutedDate === todayStr)) {
-                    return;
-                }
-
-                // 填入公告標題、英文小標籤與頂部更新日期標籤
-                document.getElementById('announcementBadge').textContent = CONFIG_ANNOUNCEMENT.badge || 'SYSTEM NOTICE';
-                document.getElementById('announcementHeaderDate').textContent = CONFIG_ANNOUNCEMENT.updateDate || todayStr;
-                document.getElementById('announcementTitle').textContent = CONFIG_ANNOUNCEMENT.title;
-
-                // 標籤樣式對應表
-                const tagStyleMap = {
-                    cyan: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
-                    pink: 'bg-pink-500/20 text-pink-300 border-pink-500/40',
-                    amber: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-                    emerald: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                };
-
-                // 渲染公告項目 (修正原 text-xm 無效類別為 text-xs，其餘字體大小與字型完整保留)
-                const contentEl = document.getElementById('announcementContent');
-                contentEl.innerHTML = CONFIG_ANNOUNCEMENT.items.map((item, idx) => {
-                    const style = tagStyleMap[item.tagColor] || tagStyleMap.cyan;
-                    const itemDate = item.date || todayStr;
-                    const itemSummary = item.summary || item.tag;
-                    //*****// [可修改字型/字體大小] 公告卡片內的標籤 text-xs、日期 font-cyber text-[14px]、摘要 text-sm 與內文 text-sm //*****//
-                    return `
-                        <div class="rounded-sm bg-slate-900/90 border border-slate-700/80 overflow-hidden transition-colors hover:border-amber-400/50">
-                            <button type="button"
-                                    id="annBtn_${idx}"
-                                    aria-expanded="false"
-                                    aria-controls="annDetail_${idx}"
-                                    onclick="toggleAnnouncementDetail(${idx})"
-                                    class="w-full p-3.5 text-left flex items-center justify-between gap-2.5 cursor-pointer hover:bg-slate-800/50 transition-colors">
-                                <div class="flex flex-col gap-1.5 min-w-0">
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <span class="inline-block text-xs px-2.5 py-0.5 rounded-md border font-bold ${style}">
-                                            ${item.tag}
-                                        </span>
-                                        <span class="inline-flex items-center gap-1 text-[14px] font-cyber px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
-                                            <i class="fa-regular fa-calendar text-amber-400 text-[10px]"></i>
-                                            ${itemDate}
-                                        </span>
-                                    </div>
-                                    <span class="text-sm font-bold text-white truncate">${itemSummary}</span>
-                                </div>
-                                <div class="w-7 h-7 rounded-lg bg-slate-800/90 border border-slate-700 flex items-center justify-center text-slate-400 shrink-0">
-                                    <i id="annChevron_${idx}" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
-                                </div>
-                            </button>
-                            <div id="annDetail_${idx}" class="hidden px-3.5 pb-3.5 pt-2.5 border-t border-slate-800/90 bg-slate-950/50">
-                                <p class="text-sm text-slate-200 leading-relaxed">${item.text}</p>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                // 同步勾選框狀態
-                const checkbox = document.getElementById('muteAnnouncementToday');
-                if (checkbox) checkbox.checked = (mutedDate === todayStr);
-
-                // 移除未讀紅點
-                const dot = document.getElementById('announcementUnreadDot');
-                if (dot) dot.classList.add('hidden');
-
-                // 顯示動畫
-                const modal = document.getElementById('announcementModal');
-                const container = document.getElementById('announcementContainer');
-                modal.classList.remove('hidden');
-                requestAnimationFrame(() => {
-                    modal.classList.remove('opacity-0');
-                    container.classList.remove('scale-95');
-                    container.classList.add('scale-100');
-                });
-            } catch (err) {
-                console.error('開啟系統公告失敗:', err);
-            }
-        }
-
-        function closeAnnouncementModal() {
-            try {
-                const checkbox = document.getElementById('muteAnnouncementToday');
-                const storageKey = `announcement_muted_${CONFIG_ANNOUNCEMENT.version}`;
-                if (window.localStorage) {
-                    if (checkbox && checkbox.checked) {
-                        window.localStorage.setItem(storageKey, getTodayStr());
-                    } else {
-                        window.localStorage.removeItem(storageKey);
-                    }
-                }
-            } catch (err) {
-                console.warn('儲存公告偏好失敗:', err);
-            }
-
-            const modal = document.getElementById('announcementModal');
-            const container = document.getElementById('announcementContainer');
-            modal.classList.add('opacity-0');
-            container.classList.remove('scale-100');
-            container.classList.add('scale-95');
-            setTimeout(() => modal.classList.add('hidden'), 200);
-        }
-
-        // =========================================================================
-        // 更新 GMT+8 時鐘與倒數計時器畫面
-        // =========================================================================
-        function updateClocks() {
-            const gmt8Time = getGMT8Date();
-
-            const hrs = String(gmt8Time.getHours()).padStart(2, '0');
-            const mins = String(gmt8Time.getMinutes()).padStart(2, '0');
-            const secs = String(gmt8Time.getSeconds()).padStart(2, '0');
-            document.getElementById('gmt8Clock').textContent = `${hrs}:${mins}:${secs}`;
-
-            const year = gmt8Time.getFullYear();
-            const month = String(gmt8Time.getMonth() + 1).padStart(2, '0');
-            const date = String(gmt8Time.getDate()).padStart(2, '0');
-            //*****// [可修改文字內容] 時鐘下方星期顯示名稱 //*****//
-            const daysOfWeek = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-            document.getElementById('gmt8Date').textContent = `${year}-${month}-${date} (${daysOfWeek[gmt8Time.getDay()]})`;
-
-            document.getElementById('countdownTitle').textContent = CONFIG_COUNTDOWN.title;
-            const target = new Date(CONFIG_COUNTDOWN.targetDate).getTime();
-            const diff = target - gmt8Time.getTime();
-
-            if (diff > 0) {
-                document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-                document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-                document.getElementById('cdMinutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-                document.getElementById('cdSeconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-            } else {
-                ['cdDays', 'cdHours', 'cdMinutes', 'cdSeconds'].forEach(id => {
-                    document.getElementById(id).textContent = '00';
-                });
-            }
-        }
-
-        // 分頁切換控制 (含無障礙 ARIA 狀態更新)
-        function switchTab(index) {
-            for (let i = 1; i <= 3; i++) {
-                const btn = document.getElementById(`tabBtn${i}`);
-                const content = document.getElementById(`tabContent${i}`);
-                const isSelected = (i === index);
-                
-                if (content) content.classList.toggle('hidden', !isSelected);
-                if (btn) {
-                    btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-                    btn.classList.toggle('active', isSelected);
-                    btn.classList.toggle('text-slate-400', !isSelected);
-                }
-            }
-        }
-
-        // 班表月份切換
-        function changeMonth(delta) {
-            activeMonth += delta;
-            if (activeMonth > 12) { activeMonth = 1; activeYear++; }
-            else if (activeMonth < 1) { activeMonth = 12; activeYear--; }
-            renderCalendar();
-        }
-
-        // 班表回到今天所在月份
-        function resetToToday() {
-            const today = getGMT8Date();
-            activeYear = today.getFullYear();
-            activeMonth = today.getMonth() + 1;
-            renderCalendar();
-        }
-
-        // 渲染班表月曆格子與標籤
-        function renderCalendar() {
-            document.getElementById('currentYearDisplay').textContent = activeYear;
-            document.getElementById('currentMonthDisplay').textContent = activeMonth;
-
-            const grid = document.getElementById('calendarDaysGrid');
-            const today = getGMT8Date();
-            const isCurrentYM = (today.getFullYear() === activeYear && today.getMonth() + 1 === activeMonth);
-            const realTodayDate = today.getDate();
-
-            const eventMap = {};
-            CONFIG_EVENTS.forEach(ev => {
-                if (!eventMap[ev.date]) eventMap[ev.date] = [];
-                eventMap[ev.date].push(ev);
-            });
-
-            const firstDayOfWeek = new Date(activeYear, activeMonth - 1, 1).getDay();
-            const totalDaysInMonth = new Date(activeYear, activeMonth, 0).getDate();
-
-            let html = '';
-            for (let i = 0; i < firstDayOfWeek; i++) {
-                html += `<div class="p-1 opacity-15 text-slate-600 min-h-[96px] sm:min-h-[135px]" aria-hidden="true"></div>`;
-            }
-
-            for (let d = 1; d <= totalDaysInMonth; d++) {
-                const dayOfWeek = new Date(activeYear, activeMonth - 1, d).getDay();
-                const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
-                const dateStr = `${activeYear}-${String(activeMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                const isToday = (isCurrentYM && d === realTodayDate);
-                const eventsList = eventMap[dateStr] || [];
-                const hasEvents = eventsList.length > 0;
-
-                let cellClasses = "p-1 sm:p-2 rounded-xl flex flex-col justify-start items-stretch min-h-[96px] sm:min-h-[135px] transition-all relative overflow-hidden ";
-                if (isToday) {
-                    cellClasses += "bg-slate-900 text-white ring-2 ring-cyan-400 z-10 shadow-[0_0_15px_rgba(0,240,255,0.45)] ";
-                } else if (hasEvents) {
-                    cellClasses += "ui-card ui-card-interactive cursor-pointer ";
-                } else if (isWeekend) {
-                    cellClasses += "weekend-cell ";
-                } else {
-                    cellClasses += "text-slate-200 bg-slate-900/30 ";
-                }
-
-                // 支援點擊與鍵盤 Enter 觸發
-                const clickAttr = hasEvents 
-                    ? `onclick="openModal('${dateStr}')" onkeydown="if(event.key==='Enter')openModal('${dateStr}')" role="button" tabindex="0" aria-label="${dateStr} 檢視 ${eventsList.length} 項行程"` 
-                    : '';
-
-                //*****// [可修改字體大小] 班表格子內行程標籤字體大小 text-sm sm:text-base //*****//
-                let badgesHtml = '';
-                if (hasEvents) {
-                    badgesHtml = `<div class="mt-1 space-y-1 w-full">`;
-                    eventsList.forEach(ev => {
-                        badgesHtml += `
-                            <div class="w-full text-sm sm:text-base font-light py-1 sm:py-1.5 px-1 rounded-md border event-${ev.color} event-badge-text shadow-sm">
-                                ${ev.title}
-                            </div>`;
-                    });
-                    badgesHtml += `</div>`;
-                }
-
-                //*****// [可修改字型/字體大小/文字內容] 班表格子日期數字 font-cyber text-sm sm:text-xl 與今日徽章「今」text-[10px] sm:text-xs //*****//
-                const dayHeader = isToday
-                    ? `<div class="flex justify-between items-center w-full"><span class="text-sm sm:text-xl font-cyber font-semibold text-cyan-400">${d}</span><span class="text-[10px] sm:text-xs bg-cyan-400 text-slate-950 font-normal px-1.5 py-0.5 rounded">今</span></div>`
-                    : `<span class="text-sm sm:text-xl font-cyber font-normal text-left">${d}</span>`;
-
-                html += `<div class="${cellClasses}" ${clickAttr}>${dayHeader}${badgesHtml}</div>`;
-            }
-            grid.innerHTML = html;
-        }
-
-        // 假日月份切換
-        function changeHolidayMonth(delta) {
-            holidayMonth += delta;
-            if (holidayMonth > 12) { holidayMonth = 1; holidayYear++; }
-            else if (holidayMonth < 1) { holidayMonth = 12; holidayYear--; }
-            renderHolidayCalendar();
-        }
-
-        // 假日回到今天所在月份
-        function resetHolidayToToday() {
-            const today = getGMT8Date();
-            holidayYear = today.getFullYear();
-            holidayMonth = today.getMonth() + 1;
-            renderHolidayCalendar();
-        }
-
-        // 渲染國定假日月曆格子
-        function renderHolidayCalendar() {
-            document.getElementById('holidayYearDisplay').textContent = holidayYear;
-            document.getElementById('holidayMonthDisplay').textContent = holidayMonth;
-
-            const grid = document.getElementById('holidayCalendarGrid');
-            const today = getGMT8Date();
-            const isCurrentYM = (today.getFullYear() === holidayYear && today.getMonth() + 1 === holidayMonth);
-            const realTodayDate = today.getDate();
-
-            const firstDayOfWeek = new Date(holidayYear, holidayMonth - 1, 1).getDay();
-            const totalDaysInMonth = new Date(holidayYear, holidayMonth, 0).getDate();
-
-            let html = '';
-            for (let i = 0; i < firstDayOfWeek; i++) {
-                html += `<div class="p-1 opacity-15 text-slate-600 min-h-[96px] sm:min-h-[135px]" aria-hidden="true"></div>`;
-            }
-
-            for (let d = 1; d <= totalDaysInMonth; d++) {
-                const dayOfWeek = new Date(holidayYear, holidayMonth - 1, d).getDay();
-                const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
-                const dateStr = `${holidayYear}-${String(holidayMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                const isToday = (isCurrentYM && d === realTodayDate);
-                const holidayInfo = getHolidayInfo(dateStr);
-
-                let cellClasses = "p-1 sm:p-2 rounded-xl flex flex-col justify-start items-stretch min-h-[96px] sm:min-h-[135px] transition-all relative overflow-hidden ";
-                if (isToday) {
-                    cellClasses += "bg-slate-900 text-white ring-2 ring-pink-400 z-10 shadow-[0_0_15px_rgba(255,0,127,0.45)] ";
-                } else if (holidayInfo) {
-                    cellClasses += "ui-card ui-card-interactive border-pink-500/50 bg-pink-500/10 cursor-pointer ";
-                } else if (isWeekend) {
-                    cellClasses += "weekend-cell ";
-                } else {
-                    cellClasses += "text-slate-200 bg-slate-900/30 ";
-                }
-
-                const clickAttr = holidayInfo 
-                    ? `onclick="openHolidayModal('${dateStr}')" onkeydown="if(event.key==='Enter')openHolidayModal('${dateStr}')" role="button" tabindex="0" aria-label="${dateStr} ${holidayInfo.title}"` 
-                    : '';
-
-                //*****// [可修改字體大小] 假日格子內假日標籤字體大小 text-sm sm:text-base //*****//
-                const badgeHtml = holidayInfo
-                    ? `<div class="mt-1 w-full text-sm sm:text-base font-light py-1 sm:py-1.5 px-1 rounded-md event-pink event-badge-text shadow-sm">${holidayInfo.title}</div>`
-                    : '';
-
-                //*****// [可修改字型/字體大小/文字內容] 假日格子日期數字 font-cyber text-sm sm:text-xl 與今日徽章「今」text-[10px] sm:text-xs //*****//
-                const dayHeader = isToday
-                    ? `<div class="flex justify-between items-center w-full"><span class="text-sm sm:text-xl font-cyber font-semibold text-pink-400">${d}</span><span class="text-[10px] sm:text-xs bg-pink-400 text-slate-950 font-normal px-1.5 py-0.5 rounded">今</span></div>`
-                    : `<span class="text-sm sm:text-xl font-cyber font-normal text-left">${d}</span>`;
-
-                html += `<div class="${cellClasses}" ${clickAttr}>${dayHeader}${badgeHtml}</div>`;
-            }
-            grid.innerHTML = html;
-        }
-
-        // 渲染特休明細表格列
-        function renderLeaveTable() {
-            const tbody = document.getElementById('leaveRecordsBody');
-            if (!tbody) return;
-            //*****// [可修改字型/字體大小/文字內容] 特休明細表格列文字 (特休 X 天 / 餘 X 天) 與 font-cyber //*****//
-            tbody.innerHTML = CONFIG_LEAVE_RECORDS.map(row => `
-                <tr class="hover:bg-slate-800/40 transition-colors">
-                    <td class="py-3 px-2 text-slate-200">${row.date}</td>
-                    <td class="py-3 px-2">特休 <span class="text-emerald-400 font-cyber font-bold">${row.used}</span> 天</td>
-                    <td class="py-3 px-2">餘 <span class="text-cyan-400 font-cyber font-bold">${row.remaining}</span> 天</td>
-                </tr>
-            `).join('');
-        }
-
-        // 開啟班表行程詳情彈窗
-        function openModal(dateStr) {
-            const events = CONFIG_EVENTS.filter(e => e.date === dateStr);
-            if (!events.length) return;
-
-            document.getElementById('modalDate').textContent = dateStr;
-            //*****// [可修改文字內容] 彈窗內的行程分類標籤中文名稱 //*****//
-            const colorMap = { red: '例假', green: '休假', yellow: '節日', white: '支援', purple: '活動', pink: '國定假日' };
-
-            //*****// [可修改字體大小] 行程詳情彈窗內的分類標籤 text-xs sm:text-sm、標題 text-lg sm:text-xl、說明 text-sm sm:text-base //*****//
-            document.getElementById('modalEventList').innerHTML = events.map(ev => `
-                <div class="p-4 sm:p-5 rounded-2xl ui-card border border-slate-600/80 bg-slate-900/95 text-left space-y-2 shadow-xl">
-                    <span class="inline-block text-xs sm:text-sm px-3 py-0.5 rounded-lg font-bold event-${ev.color}">${colorMap[ev.color] || '行程'}</span>
-                    <h4 class="text-lg sm:text-xl font-bold text-white">${ev.title}</h4>
-                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">${ev.desc}</p>
-                </div>
-            `).join('');
-
-            showModal();
-        }
-
-        // 開啟國定假日詳情彈窗
-        function openHolidayModal(dateStr) {
-            const info = getHolidayInfo(dateStr);
-            if (!info) return;
-
-            document.getElementById('modalDate').textContent = dateStr;
-            //*****// [可修改字體大小] 假日詳情彈窗內的分類標籤 text-xs sm:text-sm、標題 text-lg sm:text-xl、說明 text-sm sm:text-base //*****//
-            document.getElementById('modalEventList').innerHTML = `
-                <div class="p-4 sm:p-5 rounded-2xl ui-card border border-pink-500/70 bg-pink-950/60 text-left space-y-2 shadow-xl">
-                    <span class="inline-block text-xs sm:text-sm px-3 py-0.5 rounded-lg font-bold event-pink">${info.type || '國定假日'}</span>
-                    <h4 class="text-lg sm:text-xl font-bold text-white">${info.title}</h4>
-                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${info.desc}</p>
-                </div>
-            `;
-
-            showModal();
-        }
-
-        // 顯示行程詳情彈窗動畫
-        function showModal() {
-            const modal = document.getElementById('eventModal');
-            const container = document.getElementById('modalContainer');
-            modal.classList.remove('hidden');
-            requestAnimationFrame(() => {
-                modal.classList.remove('opacity-0');
-                container.classList.remove('scale-95');
-                container.classList.add('scale-100');
-            });
-        }
-
-        // 平滑捲動切換「首頁容器」與「內容容器」
-        function scrollToContentContainer() {
-            const el = document.getElementById('contentContainer');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        // 關閉行程詳情彈窗動畫
-        function closeModal() {
-            const modal = document.getElementById('eventModal');
-            const container = document.getElementById('modalContainer');
-            modal.classList.add('opacity-0');
-            container.classList.remove('scale-100');
-            container.classList.add('scale-95');
-            setTimeout(() => modal.classList.add('hidden'), 200);
-        }
-
-        // 綁定手機觸控左右滑動手勢切換月份
-        function attachSwipeGesture(elementId, onPrev, onNext) {
-            const el = document.getElementById(elementId);
-            if (!el) return;
-            let startX = 0;
-            let startY = 0;
-
-            el.addEventListener('touchstart', e => {
-                startX = e.changedTouches[0].screenX;
-                startY = e.changedTouches[0].screenY;
-            }, { passive: true });
-
-            el.addEventListener('touchend', e => {
-                const diffX = e.changedTouches[0].screenX - startX;
-                const diffY = e.changedTouches[0].screenY - startY;
-                if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
-                    if (diffX > 0) onPrev();
-                    else onNext();
-                }
-            }, { passive: true });
-        }
-
-        // 點擊彈窗外部灰色背景關閉彈窗
-        document.getElementById('eventModal').addEventListener('click', e => {
-            if (e.target.id === 'eventModal') closeModal();
-        });
-        document.getElementById('announcementModal').addEventListener('click', e => {
-            if (e.target.id === 'announcementModal') closeAnnouncementModal();
-        });
-
-        // 按下鍵盤 ESC 鍵關閉彈窗
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') {
-                closeModal();
-                closeAnnouncementModal();
-            }
-        });
-
-        // 網頁載入完成後初始化所有功能
-        window.addEventListener('load', () => {
-            updateClocks();
-            setInterval(updateClocks, 1000);
-
-            const now = getGMT8Date();
-            activeYear = now.getFullYear();
-            activeMonth = now.getMonth() + 1;
-            holidayYear = now.getFullYear();
-            holidayMonth = now.getMonth() + 1;
-
-            renderCalendar();
-            renderHolidayCalendar();
-            renderLeaveTable();
-
-            // 啟用手機端左右滑動切換月份
-            attachSwipeGesture('scheduleSwipeArea', () => changeMonth(-1), () => changeMonth(1));
-            attachSwipeGesture('holidaySwipeArea', () => changeHolidayMonth(-1), () => changeHolidayMonth(1));
-
-            // 延遲 350ms 自動彈出系統公告 (讓主畫面先穩定渲染)
-            setTimeout(() => {
-                openAnnouncementModal(false);
-            }, 350);
-        });
-
-        // 僅清除 Cache Storage 與 Service Worker，保留 localStorage 以支援「今日不再顯示公告」
-        function clearServiceWorkerCaches() {
-            try {
-                if ('caches' in window) {
-                    caches.keys().then(cacheNames => {
-                        cacheNames.forEach(cacheName => caches.delete(cacheName));
-                    }).catch(() => {});
-                }
-            } catch (e) {}
-
-            try {
-                if ('serviceWorker' in navigator) {
-                    navigator.serviceWorker.getRegistrations().then(registrations => {
-                        registrations.forEach(registration => registration.unregister());
-                    }).catch(() => {});
-                }
-            } catch (e) {}
-        }
-
-        window.addEventListener('pagehide', clearServiceWorkerCaches);
-    </script>
+    <script src="config-data.js"></script>
+    <script src="schedule-data.js"></script>
+    <script src="holiday-data.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

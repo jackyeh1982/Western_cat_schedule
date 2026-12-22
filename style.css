@@ -1,0 +1,344 @@
+/* ==================== 基礎重置與背景網格 + 科技光暈 ==================== */
+html {
+    scroll-behavior: smooth;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #060913;
+    color: #f8fafc;
+    background-image:
+        radial-gradient(circle at 12% 14%, rgba(0, 240, 255, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(157, 0, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 82% 88%, rgba(255, 0, 127, 0.13) 0%, transparent 45%),
+        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(rgba(0, 240, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.015) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 72px 72px, 72px 72px, 18px 18px, 18px 18px;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+    animation: gridDrift 28s linear infinite;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 科技感微弱掃描線疊層 (不干擾點擊) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 240, 255, 0.025) 0px,
+        rgba(0, 240, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    opacity: 0.45;
+}
+
+/* 水平雷達掃描光束 */
+body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: -120px;
+    height: 120px;
+    pointer-events: none;
+    z-index: 41;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 240, 255, 0.06) 70%,
+        rgba(0, 240, 255, 0.16) 98%,
+        rgba(255, 0, 127, 0.08) 100%
+    );
+    animation: scanlineSweep 9s linear infinite;
+}
+
+/* ==================== 全局隱藏滾動捲軸外觀 (但保留完整滾動功能) ==================== */
+html, body, *, .no-scrollbar {
+    -ms-overflow-style: none !important;  /* IE 和 Edge */
+    scrollbar-width: none !important;     /* Firefox */
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+    display: none !important;             /* Chrome, Safari 和 Opera */
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+}
+
+/* ==================== 關鍵影格動畫庫 ==================== */
+@keyframes gridDrift {
+    0%   { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+    100% { background-position: 0 0, 0 0, 0 0, 72px 72px, 72px 72px, 18px 18px, 18px 18px; }
+}
+
+@keyframes scanlineSweep {
+    0%   { transform: translateY(0vh); opacity: 0; }
+    8%   { opacity: 1; }
+    90%  { opacity: 0.7; }
+    100% { transform: translateY(125vh); opacity: 0; }
+}
+
+@keyframes energyBeam {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes cyberPulseRing {
+    0%, 100% { box-shadow: 0 0 22px rgba(0, 240, 255, 0.42), 0 0 42px rgba(157, 0, 255, 0.22); }
+    50%      { box-shadow: 0 0 34px rgba(0, 240, 255, 0.75), 0 0 60px rgba(255, 0, 127, 0.4); }
+}
+
+@keyframes cyberTextGlow {
+    0%, 100% { text-shadow: 0 0 12px rgba(0, 240, 255, 0.65), 0 0 24px rgba(0, 240, 255, 0.25); }
+    50%      { text-shadow: 0 0 18px rgba(0, 240, 255, 0.95), 0 0 32px rgba(255, 0, 127, 0.45); }
+}
+
+@keyframes todayPulseCyan {
+    0%, 100% { box-shadow: 0 0 14px rgba(0, 240, 255, 0.42), inset 0 0 10px rgba(0, 240, 255, 0.14); }
+    50%      { box-shadow: 0 0 26px rgba(0, 240, 255, 0.8), inset 0 0 16px rgba(0, 240, 255, 0.28); }
+}
+
+@keyframes todayPulsePink {
+    0%, 100% { box-shadow: 0 0 14px rgba(255, 0, 127, 0.42), inset 0 0 10px rgba(255, 0, 127, 0.14); }
+    50%      { box-shadow: 0 0 26px rgba(255, 0, 127, 0.8), inset 0 0 16px rgba(255, 0, 127, 0.28); }
+}
+
+@keyframes tabReveal {
+    0%   { opacity: 0; transform: translateY(12px) scale(0.992); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cellFadeUp {
+    0%   { opacity: 0; transform: translateY(10px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes tickPop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.1); border-color: rgba(255, 0, 127, 0.8); }
+    100% { transform: scale(1); }
+}
+
+@keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+}
+
+.cyber-title-glow {
+    animation: cyberTextGlow 4s ease-in-out infinite;
+}
+
+.hero-avatar-float {
+    animation: heroFloat 5s ease-in-out infinite;
+}
+
+.tab-panel-animate {
+    animation: tabReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.calendar-cell-enter {
+    animation: cellFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.today-pulse-cyan {
+    animation: todayPulseCyan 2.6s ease-in-out infinite;
+}
+
+.today-pulse-pink {
+    animation: todayPulsePink 2.6s ease-in-out infinite;
+}
+
+.tick-pop {
+    animation: tickPop 0.28s ease-out;
+}
+
+/* ==================== 玻璃擬態賽博面板與 HUD 切角卡片 ==================== */
+.ui-panel {
+    position: relative;
+    background: linear-gradient(155deg, rgba(14, 23, 46, 0.9) 0%, rgba(8, 13, 28, 0.92) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(0, 240, 255, 0.35);
+    border-bottom: 1px solid rgba(255, 0, 127, 0.25);
+    box-shadow:
+        0 10px 38px rgba(0, 0, 0, 0.7),
+        inset 0 0 24px rgba(0, 240, 255, 0.06);
+}
+
+.ui-panel::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 240, 255, 0.9) 35%, rgba(255, 0, 127, 0.85) 65%, transparent 100%);
+    background-size: 200% 100%;
+    animation: energyBeam 5.5s linear infinite;
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .ui-panel {
+        border: 1px solid rgba(0, 240, 255, 0.32);
+        clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+    }
+}
+
+.ui-card {
+    position: relative;
+    background: linear-gradient(145deg, rgba(18, 28, 56, 0.78) 0%, rgba(10, 16, 34, 0.72) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    box-shadow: inset 0 0 14px rgba(0, 240, 255, 0.04);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* HUD 四角微光標記 */
+.hud-corners::before,
+.hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    border-color: rgba(0, 240, 255, 0.7);
+    transition: border-color 0.25s ease, width 0.25s ease, height 0.25s ease;
+}
+.hud-corners::before {
+    top: 6px;
+    left: 6px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+}
+.hud-corners::after {
+    bottom: 6px;
+    right: 6px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+}
+
+/* 滑鼠懸停斜向掃光特效 */
+.ui-card-interactive {
+    overflow: hidden;
+}
+.ui-card-interactive::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(0, 240, 255, 0.16), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+.ui-card-interactive:hover::before {
+    left: 155%;
+}
+
+/* 滑鼠懸停或點擊卡片時的發光效果 */
+.ui-card-interactive:hover, .ui-card-interactive:active {
+    border-color: rgba(0, 240, 255, 0.85);
+    background: linear-gradient(145deg, rgba(24, 38, 76, 0.94) 0%, rgba(14, 22, 48, 0.92) 100%);
+    box-shadow: 0 0 22px rgba(0, 240, 255, 0.34), inset 0 0 12px rgba(0, 240, 255, 0.14);
+    transform: translateY(-2px);
+}
+
+/* ==================== 導覽分頁按鈕選中狀態 ==================== */
+.tab-btn {
+    position: relative;
+    overflow: hidden;
+}
+.tab-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+    pointer-events: none;
+}
+.tab-btn:hover::before {
+    left: 150%;
+}
+.tab-btn.active {
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0.2) 0%, rgba(157, 0, 255, 0.18) 100%);
+    border-color: #00f0ff;
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.4), inset 0 0 10px rgba(0, 240, 255, 0.22);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.85);
+}
+.tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #00f0ff, #ff007f, #00f0ff);
+    background-size: 200% 100%;
+    animation: energyBeam 3.5s linear infinite;
+    box-shadow: 0 0 10px #00f0ff;
+}
+
+/* 數字穩定對齊與霓虹掃描動畫 */
+.font-cyber {
+    font-variant-numeric: tabular-nums;
+}
+
+.avatar-cyber-ring {
+    animation: cyberPulseRing 3.6s ease-in-out infinite;
+}
+
+/* ==================== 6 色行程與假日標籤樣式 ==================== */
+.event-red    { background: rgba(239, 68, 68, 0.22); border: 1px solid #ef4444; color: #fca5a5; box-shadow: inset 0 0 8px rgba(239, 68, 68, 0.18); } /* 例假 */
+.event-green  { background: rgba(34, 197, 94, 0.22); border: 1px solid #22c55e; color: #86efac; box-shadow: inset 0 0 8px rgba(34, 197, 94, 0.18); } /* 休假 */
+.event-yellow { background: rgba(234, 179, 8, 0.22); border: 1px solid #eab308; color: #fef08a; box-shadow: inset 0 0 8px rgba(234, 179, 8, 0.18); } /* 節日 */
+.event-white  { background: rgba(255, 255, 255, 0.18); border: 1px solid #e2e8f0; color: #ffffff; box-shadow: inset 0 0 8px rgba(226, 232, 240, 0.16); } /* 支援 */
+.event-purple { background: rgba(157, 0, 255, 0.24); border: 1px solid #9d00ff; color: #e9d5ff; box-shadow: inset 0 0 8px rgba(157, 0, 255, 0.24); } /* 活動 */
+.event-pink   { background: rgba(255, 0, 127, 0.24); border: 1px solid #ff007f; color: #fecdd3; box-shadow: inset 0 0 8px rgba(255, 0, 127, 0.22); } /* 國定假日 */
+
+/* ==================== 週末格子底色與文字顏色 ==================== */
+.weekend-cell {
+    background-color: rgba(255, 0, 127, 0.07);
+    color: #ff77b7;
+}
+
+/* 標籤文字自動換行、置中與行高設定 */
+.event-badge-text {
+    display: block;
+    word-break: break-word;
+    text-align: center;
+    line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    html, body, body::before, body::after,
+    .avatar-cyber-ring, .hero-avatar-float,
+    .cyber-title-glow, .ui-panel::after,
+    .tab-btn.active::after, .tab-panel-animate,
+    .calendar-cell-enter, .today-pulse-cyan,
+    .today-pulse-pink, .tick-pop {
+        animation: none !important;
+        transition: none !important;
+    }
+}
