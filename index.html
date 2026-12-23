@@ -216,7 +216,7 @@
                     </div>
 
                     <!-- 顏色狀態圖例與操作提示 -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <!-- //*****// [可修改字體大小/文字內容] 班表 5 色狀態圖例文字 (例假/休假/節日/支援/活動) 與 text-xs //*****// -->
                         <div class="flex flex-wrap gap-1.5 sm:gap-2 text-xs">
                             <span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg event-red font-semibold">
@@ -239,6 +239,35 @@
                         <span class="text-[11px] text-slate-400 hidden sm:inline-block">
                             <i class="fa-solid fa-hand-pointer text-cyan-400 mr-1"></i>點擊有標註日期可查看詳情
                         </span>
+                    </div>
+
+                    <!-- ==================== 新增容器：圖例下方文字連結圖片彈窗 ==================== -->
+                    <!-- //*****// [可修改文字內容/圖片網址] 修改 data-preview-src、data-preview-title、data-preview-desc 與 img src //*****// -->
+                    <div id="scheduleImageLinkContainer" class="mb-4">
+                        <button type="button"
+                                onclick="openImagePreviewModal(this)"
+                                data-preview-src="images/班表.png"
+                                data-preview-title="西洋貓班表對照圖"
+                                data-preview-desc="點擊文字或圖片可放大檢視完整班表參考畫面。"
+                                class="w-full ui-card ui-card-interactive rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 text-left border-cyan-400/35 cursor-pointer group">
+                            <div class="flex items-center gap-3 min-w-0 relative z-10">
+                                <img src="images/班表.png"
+                                     alt="西洋貓班表參考縮圖"
+                                     class="w-11 h-11 rounded-xl object-cover border border-cyan-400/50 bg-slate-900 shrink-0"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/120x120/0f172a/00f0ff?text=IMG';">
+                                <div class="min-w-0">
+                                    <span class="text-xs sm:text-sm font-bold text-cyan-300 group-hover:text-white underline decoration-cyan-400/60 underline-offset-4 transition-colors block truncate">
+                                        西洋貓班表對照圖（點此彈出視窗）
+                                    </span>
+                                    <span class="text-[11px] text-slate-400 block truncate">
+                                        支援桌機與手機點擊預覽
+                                    </span>
+                                </div>
+                            </div>
+                            <span class="text-cyan-400 text-xs sm:text-sm shrink-0 relative z-10">
+                                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </span>
+                        </button>
                     </div>
 
                     <!-- 月曆網格區塊 (支援左右滑動切換月份) -->
@@ -455,6 +484,34 @@
         </footer>
     </section>
 
+    <!-- ==================== 0. 文字連結圖片預覽 Modal 彈窗 ==================== -->
+    <div id="imagePreviewModal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="imagePreviewTitle"
+         class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200 px-3 sm:px-6">
+        <div id="imagePreviewContainer" class="ui-panel hud-corners p-5 sm:p-7 rounded-3xl max-w-2xl w-full border border-cyan-400/60 shadow-[0_0_55px_rgba(0,240,255,0.28)] relative transform scale-95 transition-transform duration-200">
+            <button onclick="closeImagePreviewModal()" aria-label="關閉圖片預覽視窗" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors w-10 h-10 flex items-center justify-center rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-700/80 pr-10">
+                <i class="fa-regular fa-image text-cyan-400 text-xl"></i>
+                <h3 id="imagePreviewTitle" class="text-lg sm:text-xl font-bold text-white tracking-wide">圖片預覽</h3>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-cyan-500/30 bg-slate-950/90 flex items-center justify-center mb-3">
+                <img id="imagePreviewImg"
+                     src=""
+                     alt="預覽圖片"
+                     class="max-h-[62vh] w-auto object-contain"
+                     onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f172a/00f0ff?text=Preview';">
+            </div>
+
+            <p id="imagePreviewDesc" class="text-xs sm:text-sm text-slate-300 text-center"></p>
+        </div>
+    </div>
+
     <!-- ==================== 1. 行程與假日詳情 Modal 彈窗 ==================== -->
     <div id="eventModal" 
          role="dialog" 
@@ -532,9 +589,61 @@
     </div>
 
     <!-- ==================== JAVASCRIPT 核心邏輯與資料設定區 ==================== -->
-    <script src="config-data.js"></script>
-    <script src="schedule-data.js"></script>
-    <script src="holiday-data.js"></script>
+    <script src="config-data.js"></script> 		// 公告與特休
+    <script src="schedule-data.js"></script>		// 胖胖班表與活動
+    <script src="holiday-data.js"></script>		// 國定假日
     <script src="script.js"></script>
+    <script>
+        function openImagePreviewModal(triggerEl) {
+            const modal = document.getElementById('imagePreviewModal');
+            const container = document.getElementById('imagePreviewContainer');
+            const img = document.getElementById('imagePreviewImg');
+            const title = document.getElementById('imagePreviewTitle');
+            const desc = document.getElementById('imagePreviewDesc');
+            if (!modal || !container || !img) return;
+
+            const src = (triggerEl && triggerEl.dataset.previewSrc) || 'images/IMG_439223.png';
+            const titleText = (triggerEl && triggerEl.dataset.previewTitle) || '圖片預覽';
+            const descText = (triggerEl && triggerEl.dataset.previewDesc) || '';
+
+            img.src = src;
+            img.alt = titleText;
+            if (title) title.textContent = titleText;
+            if (desc) {
+                desc.textContent = descText;
+                desc.classList.toggle('hidden', !descText);
+            }
+
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                container.classList.remove('scale-95');
+                container.classList.add('scale-100');
+            });
+        }
+
+        function closeImagePreviewModal() {
+            const modal = document.getElementById('imagePreviewModal');
+            const container = document.getElementById('imagePreviewContainer');
+            if (!modal || !container) return;
+
+            modal.classList.add('opacity-0');
+            container.classList.remove('scale-100');
+            container.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
+
+        document.getElementById('imagePreviewModal')?.addEventListener('click', e => {
+            if (e.target.id === 'imagePreviewModal') closeImagePreviewModal();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeImagePreviewModal();
+                if (typeof closeModal === 'function') closeModal();
+                if (typeof closeAnnouncementModal === 'function') closeAnnouncementModal();
+            }
+        });
+    </script>
 </body>
 </html>
