@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <!-- ==================== 基礎編碼與視口設定 ==================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- //*****// [可修改文字內容] 瀏覽器分頁顯示的網站標題 //*****// -->
+    <title>西洋貓 - 班表與特休管理平台</title>
+    
+    <!-- ==================== SEO 與社群分享 Meta Tags ==================== -->
+    <!-- //*****// [可修改文字內容] 搜尋引擎與分享時顯示的網站描述、關鍵字與作者 //*****// -->
+    <meta name="description" content="西洋貓班表、國定假日查詢與個人特休即時管理平台">
+    <meta name="keywords" content="班表,特休,西洋貓,月曆,國定假日,排班表">
+    <meta name="author" content="西洋貓">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph (Line / FB 分享預覽卡片設定) -->
+    <!-- //*****// [可修改文字內容] 分享標題、描述與預覽圖片網址 (og:image) //*****// -->
+    <meta property="og:title" content="西洋貓 - 班表">
+    <meta property="og:description" content="西洋貓班表與特休即時管理平台">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://placehold.co/1200x630/060913/00f0ff?text=Cyber+Cat+Schedule">
+    <meta property="og:locale" content="zh_TW">
+
+    <!-- PWA 與行動裝置主題顏色設定 -->
+    <!-- //*****// [可修改文字內容] 手機瀏覽器頂部狀態列主題色與主畫面標題 //*****// -->
+    <meta name="theme-color" content="#060913">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="西洋貓班表">
+
+    <!-- ==================== Tailwind CSS 框架與自訂主題色設定 ==================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind-config.js"></script>
+
+    <!-- FontAwesome 6 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- //*****// [可修改字型] Google Fonts 雲端字型載入連結 //*****// -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex flex-col selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- ==================== 容器一：首頁容器 (第一屏滿版視窗) ==================== -->
+    <section id="homeContainer" aria-label="首頁容器" class="w-full min-h-[100dvh] flex flex-col justify-start items-center px-0 md:px-4 pt-0 md:pt-4 pb-4 relative">
+        <div class="w-full max-w-6xl mx-auto flex-1 md:flex-none flex flex-col justify-start">
+            
+            <!-- ==================== HERO 頂部資訊區塊 ==================== -->
+            <header class="w-full flex-1 md:flex-none flex flex-col items-center justify-start text-center px-4 pt-6 pb-8 md:pt-8 md:pb-8 ui-panel hud-corners md:rounded-3xl relative">
+                
+                <!-- 右上角「系統公告」快捷按鈕 -->
+                <!-- //*****// [可修改字體大小/文字內容] 右上角公告按鈕文字與 text-xs //*****// -->
+                <button onclick="openAnnouncementModal(true)" 
+                        aria-label="開啟系統公告"
+                        class="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/60 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow-[0_0_16px_rgba(245,158,11,0.35)] transition-all cursor-pointer">
+                    <i class="fa-solid fa-bullhorn animate-pulse"></i>
+                    <span class="hidden sm:inline">系統公告</span>
+                    <span id="announcementUnreadDot" class="w-2 h-2 rounded-full bg-pink-500 shadow-[0_0_8px_#ff007f]"></span>
+                </button>
+
+                <!-- 頭像區塊 -->
+                <div class="relative mb-3.5 hero-avatar-float">
+                    <div class="avatar-cyber-ring w-24 h-24 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 shadow-[0_0_25px_rgba(0,240,255,0.45)]">
+                        <!-- //*****// [可修改文字內容] 頭像圖片路徑 src 與載入失敗替代文字 //*****// -->
+                        <img id="heroImage" 
+                             src="images/IMG_439223.png" 
+                             alt="西洋貓個人頭像" 
+                             class="w-full h-full object-cover rounded-full border-2 border-slate-900 bg-slate-900"
+                             onerror="this.onerror=null; this.src='https://placehold.co/400x400/0f172a/00f0ff?text=西洋貓';">
+                    </div>
+                    <span class="absolute bottom-1 right-1.5 bg-emerald-400 border-2 border-slate-900 w-4 h-4 rounded-full shadow-[0_0_12px_#34d399]" title="系統連線正常"></span>
+                </div>
+
+                <!-- 主標題與副標題 -->
+                <!-- //*****// [可修改字體大小/文字內容] 網站主標題文字與 text-2xl sm:text-4xl //*****// -->
+                <h1 class="cyber-title-glow text-2xl sm:text-4xl font-black tracking-wider text-white mb-1.5 drop-shadow-[0_0_16px_rgba(0,240,255,0.75)]">
+                    西洋貓 - 班表
+                </h1>
+                <!-- //*****// [可修改字體大小/文字內容] 網站副標題文字與 text-xs sm:text-sm //*****// -->
+                <p class="text-cyan-300/90 text-xs sm:text-sm max-w-md mb-5 font-medium tracking-wide">
+                    HTML5 跨平台響應式設計 · 班表、假日與特休即時管理
+                </p>
+
+                <!-- 即時時鐘與倒數計時器雙卡片 -->
+                <div class="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6">
+                    
+                    <!-- GMT+8 即時時間卡片 -->
+                    <article class="ui-card hud-corners p-3.5 sm:p-4 rounded-2xl flex flex-col justify-center items-center border-cyan-400/40">
+                        <!-- //*****// [可修改字型/字體大小/文字內容] 時鐘標題文字、font-cyber 與 text-sm //*****// -->
+                        <div class="flex items-center space-x-1.5 text-cyan-400 mb-1">
+                            <i class="fa-regular fa-clock text-xs sm:text-sm"></i>
+                            <span class="text-sm font-bold tracking-wider uppercase font-cyber">GMT+8 台灣標準時間</span>
+                        </div>
+                        <!-- //*****// [可修改字型/字體大小] 時鐘數字 font-cyber 與 text-2xl sm:text-3xl //*****// -->
+                        <time id="gmt8Clock" class="text-2xl sm:text-3xl font-cyber font-black text-white tracking-widest my-0.5 drop-shadow-[0_0_12px_rgba(0,240,255,0.7)]">
+                            00:00:00
+                        </time>
+                        <!-- //*****// [可修改字體大小] 日期顯示文字 text-xs //*****// -->
+                        <div id="gmt8Date" class="text-xs text-slate-400 font-medium">
+                            YYYY-MM-DD (週X)
+                        </div>
+                    </article>
+
+                    <!-- 自定義活動倒數卡片 -->
+                    <article class="ui-card hud-corners p-3.5 sm:p-4 rounded-2xl flex flex-col justify-center items-center border-pink-500/40">
+                        <!-- //*****// [可修改字型/字體大小/文字內容] 倒數標題 font-cyber、text-sm (文字亦可於 JS CONFIG_COUNTDOWN 修改) //*****// -->
+                        <div class="flex items-center space-x-1.5 text-pink-400 mb-1">
+                            <i class="fa-solid fa-hourglass-half text-xs sm:text-sm"></i>
+                            <span id="countdownTitle" class="text-sm font-bold tracking-wider uppercase font-cyber">2027 新年倒數</span>
+                        </div>
+                        <!-- //*****// [可修改字型/字體大小/文字內容] 倒數數字 font-cyber、text-base sm:text-lg 與單位文字 (天/時/分/秒) text-xs //*****// -->
+                        <div class="flex items-center space-x-1.5 font-cyber my-0.5" aria-label="倒數計時">
+                            <div class="flex flex-col items-center">
+                                <span id="cdDays" class="text-base sm:text-lg font-bold text-white bg-slate-950/95 px-2 py-0.5 rounded-lg border border-cyan-400/45 shadow-[0_0_10px_rgba(0,240,255,0.2)]">00</span>
+                                <span class="text-xs text-slate-400 mt-0.5">天</span>
+                            </div>
+                            <span class="text-pink-400 font-bold pb-3.5">:</span>
+                            <div class="flex flex-col items-center">
+                                <span id="cdHours" class="text-base sm:text-lg font-bold text-white bg-slate-950/95 px-2 py-0.5 rounded-lg border border-cyan-400/45 shadow-[0_0_10px_rgba(0,240,255,0.2)]">00</span>
+                                <span class="text-xs text-slate-400 mt-0.5">時</span>
+                            </div>
+                            <span class="text-pink-400 font-bold pb-3.5">:</span>
+                            <div class="flex flex-col items-center">
+                                <span id="cdMinutes" class="text-base sm:text-lg font-bold text-white bg-slate-950/95 px-2 py-0.5 rounded-lg border border-cyan-400/45 shadow-[0_0_10px_rgba(0,240,255,0.2)]">00</span>
+                                <span class="text-xs text-slate-400 mt-0.5">分</span>
+                            </div>
+                            <span class="text-pink-400 font-bold pb-3.5">:</span>
+                            <div class="flex flex-col items-center">
+                                <span id="cdSeconds" class="text-base sm:text-lg font-bold text-white bg-slate-950/95 px-2 py-0.5 rounded-lg border border-cyan-400/45 shadow-[0_0_10px_rgba(0,240,255,0.2)] transition-transform">00</span>
+                                <span class="text-xs text-slate-400 mt-0.5">秒</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- 滑動進入內容容器引導按鈕 -->
+                <button type="button" 
+                        onclick="scrollToContentContainer()" 
+                        aria-label="滑動進入班表與內容區塊"
+                        class="mt-1 px-5 py-2 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/55 text-cyan-200 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-[0_0_20px_rgba(0,240,255,0.32)]">
+                    <span>向上滑動檢視班表與特休</span>
+                    <i class="fa-solid fa-angles-down animate-bounce text-cyan-300"></i>
+                </button>
+
+            </header>
+        </div>
+    </section>
+
+    <!-- ==================== 容器二：內容容器 (往上滑動後進入的第二區塊) ==================== -->
+    <section id="contentContainer" aria-label="內容容器" class="w-full min-h-screen max-w-6xl mx-auto px-0 md:px-4 pt-2 pb-6 flex-1 flex flex-col justify-between">
+        
+        <!-- ==================== 主導覽切換列 ==================== -->
+        <nav aria-label="功能分頁導覽" class="w-full mb-2.5 md:mb-4 sticky top-0 z-30">
+            <div class="w-full ui-panel md:rounded-2xl p-2">
+                <!-- //*****// [可修改字體大小/文字內容] 三個主分頁按鈕文字與 text-sm //*****// -->
+                <div role="tablist" class="flex overflow-x-auto no-scrollbar gap-2 w-full justify-between sm:justify-center">
+                    <button role="tab" aria-selected="true" aria-controls="tabContent1" id="tabBtn1" onclick="switchTab(1)" 
+                            class="tab-btn active flex-1 min-w-[105px] py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-sm font-bold border border-transparent whitespace-nowrap transition-all cursor-pointer">
+                        <i class="fa-solid fa-calendar-days text-cyan-400"></i>
+                        <span>貓貓班表</span>
+                    </button>
+                    <button role="tab" aria-selected="false" aria-controls="tabContent2" id="tabBtn2" onclick="switchTab(2)" 
+                            class="tab-btn flex-1 min-w-[105px] py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-sm font-bold border border-transparent whitespace-nowrap text-slate-400 hover:text-pink-300 transition-all cursor-pointer">
+                        <i class="fa-solid fa-flag text-pink-400"></i>
+                        <span>國定假日</span>
+                    </button>
+                    <button role="tab" aria-selected="false" aria-controls="tabContent3" id="tabBtn3" onclick="switchTab(3)" 
+                            class="tab-btn flex-1 min-w-[105px] py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-sm font-bold border border-transparent whitespace-nowrap text-slate-400 hover:text-purple-300 transition-all cursor-pointer">
+                        <i class="fa-solid fa-cat text-purple-400"></i>
+                        <span>貓貓特休</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ==================== 主要分頁內容區 ==================== -->
+        <main class="w-full flex-1">
+            
+            <!-- ==================== 分頁 1：貓貓班表 ==================== -->
+            <section id="tabContent1" role="tabpanel" aria-labelledby="tabBtn1" class="tab-content tab-panel-animate w-full">
+                <div class="w-full ui-panel hud-corners md:rounded-3xl p-3 sm:p-6">
+                    
+                    <!-- 月份切換控制列 -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 pb-3 border-b border-cyan-500/20">
+                        <div class="flex items-center justify-between w-full sm:w-auto gap-3">
+                            <!-- //*****// [可修改字型/字體大小/文字內容] 班表年月標題 text-lg sm:text-2xl、font-cyber 與「年 / 月班表」文字 //*****// -->
+                            <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-days text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.7)]"></i>
+                                <span><span id="currentYearDisplay" class="text-cyan-400 font-cyber">2026</span> 年 <span id="currentMonthDisplay" class="text-white font-cyber">1</span> 月班表</span>
+                            </h2>
+                            <!-- //*****// [可修改字體大小/文字內容] 排班週期徽章文字與 text-xs sm:text-sm //*****// -->
+                            <span class="text-xs sm:text-sm bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 px-3 py-1 rounded-full font-semibold shadow-[0_0_12px_rgba(0,240,255,0.2)]">
+                                板橋中正 12/06～01/02
+                            </span>
+                        </div>
+
+                        <!-- 導覽操作按鈕 (觸控友善最小高度 42px) -->
+                        <!-- //*****// [可修改字體大小/文字內容] 月份切換按鈕文字 (上個月/今天/下個月) 與 text-xs //*****// -->
+                        <div class="flex items-center space-x-2 w-full sm:w-auto">
+                            <button onclick="changeMonth(-1)" aria-label="上個月" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl ui-card ui-card-interactive text-xs text-slate-200 hover:text-cyan-400 flex items-center justify-center space-x-1.5 font-semibold cursor-pointer">
+                                <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                                <span>上個月</span>
+                            </button>
+                            <button onclick="resetToToday()" aria-label="回到今天" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/55 text-xs font-bold text-cyan-300 hover:bg-cyan-500/30 flex items-center justify-center space-x-1.5 transition-colors cursor-pointer shadow-[0_0_12px_rgba(0,240,255,0.22)]">
+                                <i class="fa-solid fa-rotate-right text-[10px]"></i>
+                                <span>今天</span>
+                            </button>
+                            <button onclick="changeMonth(1)" aria-label="下個月" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl ui-card ui-card-interactive text-xs text-slate-200 hover:text-cyan-400 flex items-center justify-center space-x-1.5 font-semibold cursor-pointer">
+                                <span>下個月</span>
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 顏色狀態圖例與操作提示 -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <!-- //*****// [可修改字體大小/文字內容] 班表 5 色狀態圖例文字 (例假/休假/節日/支援/活動) 與 text-xs //*****// -->
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2 text-xs">
+                            <span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg event-red font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-red-400"></span><span>例假</span>
+                            </span>
+                            <span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg event-green font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-green-400"></span><span>休假</span>
+                            </span>
+                            <span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg event-yellow font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-yellow-400"></span><span>節日</span>
+                            </span>
+                            <span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg event-white font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-slate-100"></span><span>支援</span>
+                            </span>
+                            <span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg event-purple font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-purple-400"></span><span>活動</span>
+                            </span>
+                        </div>
+                        <!-- //*****// [可修改字體大小/文字內容] 桌機版點擊提示文字與 text-[11px] //*****// -->
+                        <span class="text-[11px] text-slate-400 hidden sm:inline-block">
+                            <i class="fa-solid fa-hand-pointer text-cyan-400 mr-1"></i>點擊有標註日期可查看詳情
+                        </span>
+                    </div>
+
+                    <!-- ==================== 新增容器：圖例下方文字連結圖片彈窗 ==================== -->
+                    <!-- //*****// [可修改文字內容/圖片網址] 修改 data-preview-src、data-preview-title、data-preview-desc 與 img src //*****// -->
+                    <div id="scheduleImageLinkContainer" class="mb-4">
+                        <button type="button"
+                                onclick="openImagePreviewModal(this)"
+                                data-preview-src="images/班表.png"
+                                data-preview-title="西洋貓班表對照圖"
+                                data-preview-desc="點擊文字或圖片可放大檢視完整班表參考畫面。"
+                                class="w-full ui-card ui-card-interactive rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 text-left border-cyan-400/35 cursor-pointer group">
+                            <div class="flex items-center gap-3 min-w-0 relative z-10">
+                                <img src="images/班表.png"
+                                     alt="西洋貓班表參考縮圖"
+                                     class="w-11 h-11 rounded-xl object-cover border border-cyan-400/50 bg-slate-900 shrink-0"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/120x120/0f172a/00f0ff?text=IMG';">
+                                <div class="min-w-0">
+                                    <span class="text-xs sm:text-sm font-bold text-cyan-300 group-hover:text-white underline decoration-cyan-400/60 underline-offset-4 transition-colors block truncate">
+                                        西洋貓班表對照圖（點此彈出視窗）
+                                    </span>
+                                    <span class="text-[11px] text-slate-400 block truncate">
+                                        支援桌機與手機點擊預覽
+                                    </span>
+                                </div>
+                            </div>
+                            <span class="text-cyan-400 text-xs sm:text-sm shrink-0 relative z-10">
+                                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- 月曆網格區塊 (支援左右滑動切換月份) -->
+                    <div id="scheduleSwipeArea" class="w-full ui-card rounded-2xl p-1.5 sm:p-4 select-none">
+                        <!-- 星期標題列 -->
+                        <!-- //*****// [可修改字體大小/文字內容] 星期表頭 (日~六) 與 text-xs sm:text-base //*****// -->
+                        <div class="grid grid-cols-7 gap-1 text-center text-xs sm:text-base font-extrabold mb-2">
+                            <div class="py-1.5 text-pink-400 bg-pink-500/10 border border-pink-500/20 rounded-lg">日</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">一</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">二</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">三</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">四</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">五</div>
+                            <div class="py-1.5 text-pink-400 bg-pink-500/10 border border-pink-500/20 rounded-lg">六</div>
+                        </div>
+
+                        <!-- 動態日期網格 (由下方 JS renderCalendar 函式生成) -->
+                        <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center"></div>
+                    </div>
+                    <!-- //*****// [可修改字體大小/文字內容] 手機版左右滑動提示文字與 text-[11px] //*****// -->
+                    <p class="text-center text-[11px] text-slate-500 mt-2.5 sm:hidden">
+                        <i class="fa-solid fa-arrows-left-right mr-1"></i>左右滑動月曆可切換月份 · 點擊日期檢視詳情
+                    </p>
+                </div>
+            </section>
+
+            <!-- ==================== 分頁 2：台灣國定假日 ==================== -->
+            <section id="tabContent2" role="tabpanel" aria-labelledby="tabBtn2" class="tab-content w-full hidden">
+                <div class="w-full ui-panel hud-corners md:rounded-3xl p-3 sm:p-6">
+                    
+                    <!-- 月份切換控制列 -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 pb-3 border-b border-pink-500/20">
+                        <div class="flex items-center justify-between w-full sm:w-auto gap-3">
+                            <!-- //*****// [可修改字型/字體大小/文字內容] 假日年月標題 text-lg sm:text-2xl、font-cyber 與「年 / 月假日」文字 //*****// -->
+                            <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-flag text-pink-500 drop-shadow-[0_0_8px_rgba(255,0,127,0.7)]"></i>
+                                <span><span id="holidayYearDisplay" class="text-pink-400 font-cyber">2026</span> 年 <span id="holidayMonthDisplay" class="text-white font-cyber">1</span> 月假日</span>
+                            </h2>
+                            <!-- //*****// [可修改字體大小/文字內容] 行事曆地區標籤文字與 text-xs sm:text-sm //*****// -->
+                            <span class="text-xs sm:text-sm bg-pink-500/20 text-pink-300 border border-pink-500/50 px-3 py-1 rounded-full font-semibold shadow-[0_0_12px_rgba(255,0,127,0.2)]">
+                                台灣行事曆
+                            </span>
+                        </div>
+
+                        <!-- //*****// [可修改字體大小/文字內容] 假日月份切換按鈕文字 (上個月/今天/下個月) 與 text-xs //*****// -->
+                        <div class="flex items-center space-x-2 w-full sm:w-auto">
+                            <button onclick="changeHolidayMonth(-1)" aria-label="上個月" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl ui-card ui-card-interactive text-xs text-slate-200 hover:text-pink-400 flex items-center justify-center space-x-1.5 font-semibold cursor-pointer">
+                                <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                                <span>上個月</span>
+                            </button>
+                            <button onclick="resetHolidayToToday()" aria-label="回到今天" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl bg-pink-500/20 border border-pink-500/55 text-xs font-bold text-pink-300 hover:bg-pink-500/30 flex items-center justify-center space-x-1.5 transition-colors cursor-pointer shadow-[0_0_12px_rgba(255,0,127,0.22)]">
+                                <i class="fa-solid fa-rotate-right text-[10px]"></i>
+                                <span>今天</span>
+                            </button>
+                            <button onclick="changeHolidayMonth(1)" aria-label="下個月" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl ui-card ui-card-interactive text-xs text-slate-200 hover:text-pink-400 flex items-center justify-center space-x-1.5 font-semibold cursor-pointer">
+                                <span>下個月</span>
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 圖例 -->
+                    <!-- //*****// [可修改字體大小/文字內容] 假日圖例文字與 text-xs //*****// -->
+                    <div class="flex flex-wrap gap-2 text-xs mb-4">
+                        <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-lg event-pink font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-pink-400"></span><span>國定假日 / 連假</span>
+                        </span>
+                        <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-rose-400"></span><span>週末例假</span>
+                        </span>
+                    </div>
+
+                    <!-- 假日月曆主體 (支援左右滑動) -->
+                    <div id="holidaySwipeArea" class="w-full ui-card rounded-2xl p-1.5 sm:p-4 select-none">
+                        <!-- //*****// [可修改字體大小/文字內容] 假日星期表頭 (日~六) 與 text-xs sm:text-base //*****// -->
+                        <div class="grid grid-cols-7 gap-1 text-center text-xs sm:text-base font-extrabold mb-2">
+                            <div class="py-1.5 text-pink-400 bg-pink-500/10 border border-pink-500/20 rounded-lg">日</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">一</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">二</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">三</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">四</div>
+                            <div class="py-1.5 text-slate-300 bg-slate-900/40 rounded-lg">五</div>
+                            <div class="py-1.5 text-pink-400 bg-pink-500/10 border border-pink-500/20 rounded-lg">六</div>
+                        </div>
+                        <!-- 動態假日網格 (由下方 JS renderHolidayCalendar 函式生成) -->
+                        <div id="holidayCalendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 分頁 3：犀利貓特休專區 ==================== -->
+            <section id="tabContent3" role="tabpanel" aria-labelledby="tabBtn3" class="tab-content w-full hidden">
+                <div class="w-full ui-panel hud-corners md:rounded-3xl p-4 sm:p-6 text-center flex flex-col items-center">
+                    
+                    <!-- 標題區 -->
+                    <div class="mb-5 pb-3 border-b border-purple-500/25 w-full flex flex-col items-center">
+                        <!-- //*****// [可修改字型/字體大小/文字內容] 年度週期標籤 font-cyber、text-xs //*****// -->
+                        <span class="px-3.5 py-1 bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 text-xs rounded-full font-cyber mb-2 shadow-[0_0_12px_rgba(0,240,255,0.2)]">
+                            2026 - 2027 年度週期
+                        </span>
+                        <!-- //*****// [可修改字體大小/文字內容] 特休專區主標題與 text-xl sm:text-3xl //*****// -->
+                        <h2 class="text-xl sm:text-3xl font-bold text-white flex items-center justify-center gap-2 drop-shadow-[0_0_12px_rgba(0,240,255,0.45)]">
+                            <i class="fa-solid fa-cat text-cyan-400"></i> 犀利貓特休專區
+                        </h2>
+                        <!-- //*****// [可修改字體大小/文字內容] 特休專區副標題與 text-xs sm:text-sm //*****// -->
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">個人特休額度統計、請假回報與使用明細</p>
+                    </div>
+
+                    <!-- 4 項關鍵數據指標卡 -->
+                    <!-- //*****// [可修改字型/字體大小/文字內容] 4 項特休統計數字 (15/10.5/0/4.5)、標題與 text-2xl sm:text-3xl、text-xs //*****// -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6 w-full max-w-3xl">
+                        <div class="ui-card hud-corners p-4 rounded-2xl flex flex-col items-center justify-center">
+                            <span class="text-xs text-slate-400 mb-1">年度總額度</span>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-white font-cyber">15 <span class="text-xs text-slate-400 font-sans font-normal">天</span></span>
+                        </div>
+                        <div class="ui-card hud-corners p-4 rounded-2xl flex flex-col items-center justify-center">
+                            <span class="text-xs text-slate-400 mb-1">已使用特休</span>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-purple-400 font-cyber drop-shadow-[0_0_8px_rgba(157,0,255,0.6)]">10.5 <span class="text-xs text-slate-400 font-sans font-normal">天</span></span>
+                        </div>
+                        <div class="ui-card hud-corners p-4 rounded-2xl flex flex-col items-center justify-center">
+                            <span class="text-xs text-slate-400 mb-1">審核中</span>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-cyber">0 <span class="text-xs text-slate-400 font-sans font-normal">天</span></span>
+                        </div>
+                        <div class="ui-card hud-corners today-pulse-cyan p-4 rounded-2xl flex flex-col items-center justify-center border-cyan-400/60 bg-cyan-500/15 shadow-[0_0_22px_rgba(0,240,255,0.28)]">
+                            <span class="text-xs text-cyan-300 mb-1 font-bold">目前剩餘</span>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-cyan-300 font-cyber drop-shadow-[0_0_10px_rgba(0,240,255,0.75)]">4.5 <span class="text-xs text-cyan-200 font-sans font-normal">天</span></span>
+                        </div>
+                    </div>
+
+                    <!-- 規則說明與明細表容器 -->
+                    <div class="ui-card p-4 sm:p-7 rounded-3xl space-y-5 text-slate-300 w-full max-w-3xl flex flex-col items-center border-cyan-400/40">
+                        
+                        <!-- //*****// [可修改字體大小/文字內容] 規則區塊小標題與 text-lg sm:text-2xl //*****// -->
+                        <h3 class="text-lg sm:text-2xl font-extrabold text-cyan-300 flex items-center justify-center gap-2 border-b border-slate-700/60 pb-3 w-full">
+                            <i class="fa-solid fa-circle-info text-cyan-400"></i> 請假規則與聯絡窗口
+                        </h3>
+
+                        <!-- //*****// [可修改字型/字體大小/文字內容] 特休總天數與計算起訖日期 //*****// -->
+                        <div class="space-y-2 text-center font-bold py-1">
+                            <p class="text-white text-base sm:text-xl">
+                                年度特別休假日 <span class="text-emerald-400 font-extrabold text-2xl sm:text-3xl font-cyber mx-1 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]">15</span> 天
+                            </p>
+                            <p class="text-slate-400 text-xs sm:text-sm">計算週期（起始日至下年度到期日）：</p>
+                            <div class="font-cyber text-cyan-300 text-sm sm:text-xl font-black bg-slate-950/95 py-2.5 px-4 sm:px-6 rounded-2xl border border-cyan-400/50 inline-block shadow-[0_0_18px_rgba(0,240,255,0.2)]">
+                                2026/04/06 (首日)<br>—<br>2027/04/05 (尾日)
+                            </div>
+                        </div>
+
+                        <!-- 快速聯絡與回報卡片 -->
+                        <div class="p-4 sm:p-5 bg-slate-950/90 rounded-2xl border border-cyan-500/30 w-full max-w-md space-y-3 shadow-lg">
+                            <!-- //*****// [可修改字體大小/文字內容] Google 表單連結網址 href、按鈕文字與 text-sm sm:text-base //*****// -->
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSep_r4ye7pbrpHbfHNbH03dmJzIpgh7Ssurp01mKJmFeGh0ig/viewform?hl=zh_TW&pli=1" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="w-full py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/60 text-amber-300 text-sm sm:text-base font-bold inline-flex items-center justify-center gap-2 transition-all shadow-[0_0_14px_rgba(245,158,11,0.2)]">
+                                <i class="fa-solid fa-file-pen"></i>
+                                <span>開啟組裝三課請假回報表單</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+
+                            <!-- //*****// [可修改字型/字體大小/文字內容] 聯絡窗口姓名與電話號碼 (tel: 與顯示文字) //*****// -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs sm:text-sm">
+                                <a href="tel:0903133940" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 text-slate-200 transition-colors">
+                                    <i class="fa-solid fa-phone text-cyan-400 text-sm"></i>
+                                    <span>佳宏課長：<strong class="font-cyber text-white">0903133940</strong></span>
+                                </a>
+                                <a href="tel:0903368917" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 text-slate-200 transition-colors">
+                                    <i class="fa-solid fa-phone text-cyan-400 text-sm"></i>
+                                    <span>小豪組長：<strong class="font-cyber text-white">0903368917</strong></span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 響應式請假紀錄明細表 -->
+                        <div class="w-full overflow-x-auto no-scrollbar rounded-2xl border border-cyan-500/35 shadow-xl">
+                            <!-- //*****// [可修改字型/字體大小/文字內容] 明細表表頭文字與 text-sm sm:text-base //*****// -->
+                            <table class="w-full border-collapse text-center text-sm sm:text-base">
+                                <thead>
+                                    <tr class="bg-slate-950 text-cyan-300 border-b border-slate-700">
+                                        <th colspan="3" class="py-3 px-2 font-cyber font-bold text-base sm:text-lg text-emerald-400">
+                                            2026/04/06 &rarr; 2027/04/05
+                                        </th>
+                                    </tr>
+                                    <tr class="bg-slate-900/90 text-slate-300 border-b border-slate-700 text-xs sm:text-sm">
+                                        <th scope="col" class="w-1/3 py-2.5 px-2 font-bold">日期 / 說明</th>
+                                        <th scope="col" class="w-1/3 py-2.5 px-2 font-bold">扣抵天數</th>
+                                        <th scope="col" class="w-1/3 py-2.5 px-2 font-bold">剩餘額度</th>
+                                    </tr>
+                                </thead>
+                                <!-- 表格資料列 (由下方 JS CONFIG_LEAVE_RECORDS 陣列自動渲染) -->
+                                <tbody id="leaveRecordsBody" class="divide-y divide-slate-800/80 bg-slate-950/50 font-medium">
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ==================== 頁尾版權宣告 ==================== -->
+        <!-- //*****// [可修改字型/字體大小/文字內容] 頁尾網站名稱與版權文字 //*****// -->
+        <footer class="w-full mt-6 py-5 px-4 text-xs text-slate-400 ui-panel md:rounded-2xl">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 max-w-4xl mx-auto">
+                <div class="flex items-center space-x-2 text-slate-300 font-medium">
+                    <i class="fa-solid fa-cat text-cyan-400"></i>
+                    <span>西洋貓班表與特休管理平台</span>
+                </div>
+                <div class="text-slate-500 text-[11px] font-cyber">
+                    &copy; 2026 犀利貓. All Rights Reserved.
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ==================== 0. 文字連結圖片預覽 Modal 彈窗 ==================== -->
+    <div id="imagePreviewModal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="imagePreviewTitle"
+         class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200 px-3 sm:px-6">
+        <div id="imagePreviewContainer" class="ui-panel hud-corners p-5 sm:p-7 rounded-3xl max-w-2xl w-full border border-cyan-400/60 shadow-[0_0_55px_rgba(0,240,255,0.28)] relative transform scale-95 transition-transform duration-200">
+            <button onclick="closeImagePreviewModal()" aria-label="關閉圖片預覽視窗" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors w-10 h-10 flex items-center justify-center rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-700/80 pr-10">
+                <i class="fa-regular fa-image text-cyan-400 text-xl"></i>
+                <h3 id="imagePreviewTitle" class="text-lg sm:text-xl font-bold text-white tracking-wide">圖片預覽</h3>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-cyan-500/30 bg-slate-950/90 flex items-center justify-center mb-3">
+                <img id="imagePreviewImg"
+                     src=""
+                     alt="預覽圖片"
+                     class="max-h-[62vh] w-auto object-contain"
+                     onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f172a/00f0ff?text=Preview';">
+            </div>
+
+            <p id="imagePreviewDesc" class="text-xs sm:text-sm text-slate-300 text-center"></p>
+        </div>
+    </div>
+
+    <!-- ==================== 1. 行程與假日詳情 Modal 彈窗 ==================== -->
+    <div id="eventModal" 
+         role="dialog" 
+         aria-modal="true" 
+         aria-labelledby="modalDate"
+         class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200 px-3 sm:px-6">
+        <div id="modalContainer" class="ui-panel hud-corners p-5 sm:p-8 rounded-3xl max-w-xl w-full border border-cyan-400/60 shadow-[0_0_55px_rgba(0,240,255,0.28)] relative transform scale-95 transition-transform duration-200">
+            <!-- 關閉按鈕 -->
+            <button onclick="closeModal()" aria-label="關閉視窗" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors w-10 h-10 flex items-center justify-center rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <!-- 彈窗日期標題 -->
+            <!-- //*****// [可修改字型/字體大小] 行程詳情彈窗日期字型 font-cyber 與 text-2xl sm:text-3xl //*****// -->
+            <div class="flex items-center space-x-3 mb-5 pb-3.5 border-b border-slate-700/80 pr-10">
+                <i class="fa-regular fa-calendar-check text-cyan-400 text-2xl sm:text-3xl"></i>
+                <h3 id="modalDate" class="text-2xl sm:text-3xl font-cyber text-cyan-300 font-black tracking-wide">YYYY-MM-DD</h3>
+            </div>
+
+            <!-- 行程列表容器 (由 JS 動態填入) -->
+            <div id="modalEventList" class="space-y-3 max-h-[60vh] overflow-y-auto no-scrollbar"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. 系統公告 Modal 彈窗 (含日期標籤與點擊展開詳細內容) ==================== -->
+    <div id="announcementModal" 
+         role="dialog" 
+         aria-modal="true" 
+         aria-labelledby="announcementTitle"
+         class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200 px-3 sm:px-6">
+        <div id="announcementContainer" class="ui-panel hud-corners p-5 sm:p-7 rounded-3xl max-w-lg w-full border border-amber-400/60 shadow-[0_0_55px_rgba(245,158,11,0.3)] relative transform scale-95 transition-transform duration-200">
+            <!-- 右上角關閉按鈕 -->
+            <button onclick="closeAnnouncementModal()" aria-label="關閉公告視窗" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors w-9 h-9 flex items-center justify-center rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+
+            <!-- 公告標題列 -->
+            <!-- //*****// [可修改字型/字體大小] 公告彈窗標題列字型與大小 (內容由 JS CONFIG_ANNOUNCEMENT 控制) //*****// -->
+            <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-slate-700/80 pr-10">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.3)] shrink-0">
+                    <i class="fa-solid fa-bullhorn text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 mb-0.5">
+                        <span id="announcementBadge" class="text-[11px] font-cyber uppercase tracking-wider text-amber-400 font-bold">SYSTEM NOTICE</span>
+                        <span id="announcementHeaderDate" class="text-[11px] font-cyber px-2 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-slate-700">2026-12-07</span>
+                    </div>
+                    <h3 id="announcementTitle" class="text-lg sm:text-xl font-bold text-white tracking-wide">系統公告標題</h3>
+                </div>
+            </div>
+
+            <!-- 操作提示 -->
+            <!-- //*****// [可修改字體大小/文字內容] 公告操作提示文字與 text-[11px] //*****// -->
+            <p class="text-[11px] text-slate-400 mb-2.5 flex items-center gap-1.5">
+                <i class="fa-solid fa-hand-pointer text-amber-400"></i>
+                <span>點擊下方公告項目可展開檢視詳細內容</span>
+            </p>
+
+            <!-- 公告內容區 (支援點擊展開/收合詳細內容，由 JS 自動渲染) -->
+            <div id="announcementContent" class="space-y-2.5 max-h-[52vh] overflow-y-auto no-scrollbar text-sm sm:text-base text-slate-200 leading-relaxed mb-5">
+            </div>
+
+            <!-- 底部操作列：今日不再自動彈出勾選 + 我知道了按鈕 -->
+            <!-- //*****// [可修改字體大小/文字內容] 公告底部勾選文字與確認按鈕文字 //*****// -->
+            <div class="pt-3 border-t border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <label class="inline-flex items-center space-x-2 text-xs text-slate-400 hover:text-slate-200 cursor-pointer select-none">
+                    <input type="checkbox" id="muteAnnouncementToday" class="w-4 h-4 rounded border-slate-600 bg-slate-900 text-cyan-400 focus:ring-cyan-500">
+                    <span>今日不再自動跳出此公告</span>
+                </label>
+                <button onclick="closeAnnouncementModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-500 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-[0_0_20px_rgba(0,240,255,0.5)] transition-all cursor-pointer">
+                    我知道了
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT 核心邏輯與資料設定區 ==================== -->
+    <script src="config-data.js"></script> 		// 公告與特休
+    <script src="schedule-data.js"></script>		// 胖胖班表與活動
+    <script src="holiday-data.js"></script>		// 國定假日
+    <script src="script.js"></script>
+    <script>
+        function openImagePreviewModal(triggerEl) {
+            const modal = document.getElementById('imagePreviewModal');
+            const container = document.getElementById('imagePreviewContainer');
+            const img = document.getElementById('imagePreviewImg');
+            const title = document.getElementById('imagePreviewTitle');
+            const desc = document.getElementById('imagePreviewDesc');
+            if (!modal || !container || !img) return;
+
+            const src = (triggerEl && triggerEl.dataset.previewSrc) || 'images/IMG_439223.png';
+            const titleText = (triggerEl && triggerEl.dataset.previewTitle) || '圖片預覽';
+            const descText = (triggerEl && triggerEl.dataset.previewDesc) || '';
+
+            img.src = src;
+            img.alt = titleText;
+            if (title) title.textContent = titleText;
+            if (desc) {
+                desc.textContent = descText;
+                desc.classList.toggle('hidden', !descText);
+            }
+
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                container.classList.remove('scale-95');
+                container.classList.add('scale-100');
+            });
+        }
+
+        function closeImagePreviewModal() {
+            const modal = document.getElementById('imagePreviewModal');
+            const container = document.getElementById('imagePreviewContainer');
+            if (!modal || !container) return;
+
+            modal.classList.add('opacity-0');
+            container.classList.remove('scale-100');
+            container.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
+
+        document.getElementById('imagePreviewModal')?.addEventListener('click', e => {
+            if (e.target.id === 'imagePreviewModal') closeImagePreviewModal();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeImagePreviewModal();
+                if (typeof closeModal === 'function') closeModal();
+                if (typeof closeAnnouncementModal === 'function') closeAnnouncementModal();
+            }
+        });
+    </script>
+</body>
+</html>
